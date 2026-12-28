@@ -2,7 +2,7 @@
 
 ![Entrás y no salís: el barrio de Orán, Salta, del que no hay salida legal](web/tarjeta.png)
 
-Un mapa de la Argentina para ver qué tiene de ilegal tu ciudad: https://contramano-ar.vercel.app
+Un mapa de la Argentina para ver qué tiene de ilegal tu ciudad: https://contramano.adelfetner.com
 
 Cruza la ley de tránsito con el mapa de calles y encuentra dos cosas:
 

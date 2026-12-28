@@ -3,7 +3,7 @@ Uso: tarjetas.py <web> <Figtree.ttf> <carpeta con los carteles en png> [solo est
 import sys,json,os,re,html,math,collections,time,unicodedata
 from multiprocessing import Pool
 from PIL import Image,ImageDraw,ImageFont
-web,ttf,car=sys.argv[1:4];solo=set(sys.argv[4:]);URL='https://contramano-ar.vercel.app'
+web,ttf,car=sys.argv[1:4];solo=set(sys.argv[4:]);URL='https://contramano.adelfetner.com'
 W,H,X0,S=1200,630,520,2;PISO,MAR,VERDE,TINTA,GRIS,ROJO,AZUL='#eff4f6','#c3e1f0','#d9ebdc','#10293a','#566b78','#dc2430','#1565a5'
 P=json.JSONDecoder().raw_decode(open(web+'/puntos.js',encoding='utf-8').read()[len('window.PUNTOS='):])[0]
 hay={d:set(re.search(d+r":'([^']*)'",open(web+'/cuadros.js').read())[1].split()) for d in 'tg'}

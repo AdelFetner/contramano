@@ -220,7 +220,7 @@ addEventListener('keydown', ev => {
 });
 
 /* ---------- Finales ---------- */
-const URL_PUBLICA = 'https://contramano-ar.vercel.app/'; // la que llevan los tuits
+const URL_PUBLICA = 'https://contramano.adelfetner.com/'; // la que llevan los tuits
 function rutaDe() { // cada ciudad tiene su pagina, con su propia imagen para compartir
   const h = decodeURIComponent(location.hash.slice(1)); if (h === 'multas' || h === 'papa-noel') return h; if (h.startsWith('provincia/')) return 'p/' + h.slice(10); if (ZONAS.some(z => z.id === h)) return 'salir/' + h;
   const id = h.startsWith('ver/') ? h.split('/')[1] : h.startsWith('ciudad/') && aqui && aqui.m ? aqui.m.id : ''; return id ? `c/${id}${h === 'ciudad/' + id ? '' : '#' + h}` : h ? '#' + h : '';

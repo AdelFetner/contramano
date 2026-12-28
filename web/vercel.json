@@ -1,1 +1,1 @@
-{"cleanUrls":true}
+{"cleanUrls":true,"redirects":[{"source":"/(.*)","has":[{"type":"host","value":"contramano-ar.vercel.app"}],"destination":"https://contramano.adelfetner.com/$1","permanent":true}]}

@@ -58,7 +58,7 @@ function final(t) {
   texto('8', 50, 424, 112, E.ROJO, tramo(t, .3, .45)); texto('lugares sin salida legal', 52, 480, 46, E.TINTA, tramo(t, .3, .45));
   texto(String(n).replace(/\B(?=(\d{3})+$)/g, '.'), 50, 632, 112, E.ROJO, tramo(t, .08, .22)); texto('donde toda', 52, 688, 46, E.TINTA, tramo(t, .08, .22)); texto('velocidad es multa', 52, 742, 46, E.TINTA, tramo(t, .08, .22));
   texto('Demostrado en Lean', 52, 872, 36, GRIS, tramo(t, .75, .9), 500);
-  const u = sale(tramo(t, .75, .9)); if (u) { x.globalAlpha = u; x.fillStyle = '#1565a5'; x.beginPath(); x.roundRect(48, 906 + (1 - u) * 26, 500, 96, 18); x.fill(); x.globalAlpha = 1; } texto('contramano-ar.vercel.app', 72, 967, 38, '#fff', tramo(t, .75, .9));
+  const u = sale(tramo(t, .75, .9)); if (u) { x.globalAlpha = u; x.fillStyle = '#1565a5'; x.beginPath(); x.roundRect(48, 906 + (1 - u) * 26, 500, 96, 18); x.fill(); x.globalAlpha = 1; } texto('contramano.adelfetner.com', 72, 966, 35, '#fff', tramo(t, .75, .9));
 }
 
 const ESCENAS = [[0, trampa], [4.9, velocidad], [8.8, final]], CORTE = .2;
