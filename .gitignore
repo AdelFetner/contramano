@@ -1,0 +1,6 @@
+.playwright-mcp/
+.vercel/
+.lake/
+__pycache__/
+*.mp4
+salida/*.png

@@ -1,0 +1,3628 @@
+[
+ {
+  "modulo": "GeneralEnriqueGodoyRioNegro1",
+  "prov": "Río Negro",
+  "muni": "General Enrique Godoy",
+  "centro": [
+   -39.076817041666665,
+   -67.165690775
+  ],
+  "tramos": 16,
+  "privadas": 0,
+  "nombres": [
+   "20 - Sargento Cabral",
+   "5 - Remedios de Escalada",
+   "Artigas",
+   "Della Schiava",
+   "Disiot",
+   "Facundo Quiroga",
+   "Martín Miguel de Güemes",
+   "Saavedra",
+   "Sargento Cabral"
+  ],
+  "tipos": {
+   "residential": 9
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   177178661,
+   758605224,
+   758605225,
+   758605226,
+   849919598,
+   849919599,
+   849919600,
+   849919601,
+   850196136
+  ],
+  "nodos": [
+   7085013186,
+   7085013187,
+   7085013188,
+   7085013191,
+   7085013192,
+   7085013195,
+   7085013196,
+   7085013199,
+   7929279029,
+   7929279030,
+   7929279031,
+   7929279032
+  ],
+  "una_esquina": false,
+  "carriles": 34
+ },
+ {
+  "modulo": "BarilocheRioNegro1",
+  "prov": "Río Negro",
+  "muni": "Bariloche",
+  "centro": [
+   -41.18019012857143,
+   -71.41399470714285
+  ],
+  "tramos": 15,
+  "privadas": 9,
+  "nombres": [
+   "Acceso Cámping",
+   "Avenida Bocha Chirico",
+   "Avenida Coco González",
+   "Bajada Chompi",
+   "Retome de la Familia"
+  ],
+  "tipos": {
+   "service": 9
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   107707547,
+   411487562,
+   557084060,
+   557084062,
+   557084063,
+   557084065,
+   557084066,
+   557084068,
+   1464251363
+  ],
+  "nodos": [
+   1237345600,
+   4131437302,
+   4131437308,
+   4131437309,
+   4131437312,
+   5373064168,
+   5373064193,
+   5373064198,
+   5373064203,
+   5373064207,
+   5373064325,
+   5373064327,
+   5373064328,
+   5373064329
+  ],
+  "una_esquina": false,
+  "carriles": 34
+ },
+ {
+  "modulo": "VillaMercedesSanLuis1",
+  "prov": "San Luis",
+  "muni": "Villa Mercedes",
+  "centro": [
+   -33.67915095,
+   -65.4900279875
+  ],
+  "tramos": 8,
+  "privadas": 0,
+  "nombres": [
+   "Fuerte Constitucional",
+   "García Lorca",
+   "Guglielmo Marconi",
+   "Pasaje 4066",
+   "Raúl González Tuñón"
+  ],
+  "tipos": {
+   "residential": 2,
+   "unclassified": 3,
+   "service": 2
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   292670632,
+   603469727,
+   603469729,
+   603469730,
+   747463013,
+   886798681,
+   1362616639
+  ],
+  "nodos": [
+   2962096130,
+   5728728079,
+   5728728097,
+   5728728098,
+   5728728100,
+   5728728101,
+   5728728105,
+   12615950979
+  ],
+  "una_esquina": false,
+  "carriles": 22
+ },
+ {
+  "modulo": "VillaMercedesSanLuis2",
+  "prov": "San Luis",
+  "muni": "Villa Mercedes",
+  "centro": [
+   -33.68621784,
+   -65.4226867
+  ],
+  "tramos": 4,
+  "privadas": 0,
+  "nombres": [
+   "José Llort",
+   "Justo Daract",
+   "Sarmiento"
+  ],
+  "tipos": {
+   "unclassified": 4
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   1172792265,
+   1172792266,
+   1172792267,
+   1417560990
+  ],
+  "nodos": [
+   10896808920,
+   10896808921,
+   10896808923,
+   10896808924,
+   10896808937
+  ],
+  "una_esquina": false,
+  "carriles": 14
+ },
+ {
+  "modulo": "PuertoGeneralSanMartinSantaFe1",
+  "prov": "Santa Fe",
+  "muni": "Puerto General San Martín",
+  "centro": [
+   -32.67786001428571,
+   -60.73228522857143
+  ],
+  "tramos": 8,
+  "privadas": 0,
+  "nombres": [
+   "Coronel J.B. Thorne",
+   "Coronel Juan B. Thorne"
+  ],
+  "tipos": {
+   "living_street": 6
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   86978374,
+   277427965,
+   305311078,
+   368663827,
+   368663828,
+   368663829
+  ],
+  "nodos": [
+   3099188964,
+   3099188967,
+   3099188968,
+   3725152416,
+   3725152419,
+   7791671370,
+   11998066274
+  ],
+  "una_esquina": false,
+  "carriles": 18
+ },
+ {
+  "modulo": "LaCostaBuenosAires1",
+  "prov": "Buenos Aires",
+  "muni": "La Costa",
+  "centro": [
+   -36.36575762173913,
+   -56.71479552608695
+  ],
+  "tramos": 29,
+  "privadas": 14,
+  "nombres": [
+   "Calle Camping ACA San Clemente"
+  ],
+  "tipos": {
+   "service": 14
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   101428278,
+   101428291,
+   139309320,
+   139309321,
+   139309322,
+   139309323,
+   139310054,
+   139310056,
+   139310057,
+   139310060,
+   139310061,
+   139310062,
+   139310436,
+   139310437
+  ],
+  "nodos": [
+   1171113444,
+   1171113495,
+   1171113509,
+   1171113540,
+   1171113620,
+   1525663171,
+   1527286608,
+   1527286614,
+   1527286620,
+   1527286636,
+   1527303665,
+   1527303668,
+   1527303671,
+   1527303676,
+   1527303678,
+   1527303679,
+   1527303680,
+   1527303682,
+   1527303698,
+   1527310856,
+   1527310857,
+   1527310860,
+   1527310861
+  ],
+  "una_esquina": false,
+  "carriles": 60
+ },
+ {
+  "modulo": "MarChiquitaBuenosAires1",
+  "prov": "Buenos Aires",
+  "muni": "Mar Chiquita",
+  "centro": [
+   -37.7232274,
+   -57.42418642380952
+  ],
+  "tramos": 20,
+  "privadas": 0,
+  "nombres": [
+   "Ruta Provincial 11"
+  ],
+  "tipos": {
+   "residential": 2,
+   "primary": 5,
+   "unclassified": 8
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   51767806,
+   285963717,
+   360094951,
+   360094952,
+   360094953,
+   360094954,
+   360094955,
+   360094957,
+   360094959,
+   363219279,
+   483196974,
+   1524332142,
+   1529767400,
+   1529767401,
+   1563562942
+  ],
+  "nodos": [
+   247688285,
+   660640949,
+   2896076577,
+   3646956753,
+   3646956754,
+   3646956760,
+   3646956773,
+   3646956787,
+   3646956897,
+   3646956901,
+   3646956903,
+   3646956911,
+   3646956928,
+   3646956930,
+   3646956943,
+   3646956953,
+   3673954029,
+   5263035121,
+   13893722410,
+   13893722416,
+   14191980665
+  ],
+  "una_esquina": false,
+  "carriles": 44
+ },
+ {
+  "modulo": "JuninDeLosAndesNeuquen1",
+  "prov": "Neuquén",
+  "muni": "Junín de los Andes",
+  "centro": [
+   -39.9654968125,
+   -71.0839949625
+  ],
+  "tramos": 9,
+  "privadas": 4,
+  "nombres": [
+   "Los Tobianos"
+  ],
+  "tipos": {
+   "residential": 1,
+   "service": 4
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   1353842441,
+   1353842466,
+   1353842485,
+   1353842486,
+   1353842487
+  ],
+  "nodos": [
+   10931983168,
+   12528277346,
+   12528277454,
+   12528277456,
+   12528277457,
+   12528277458,
+   12528277459,
+   12528277478
+  ],
+  "una_esquina": false,
+  "carriles": 20
+ },
+ {
+  "modulo": "HipolitoYrigoyenSalta1",
+  "prov": "Salta",
+  "muni": "Hipólito Yrigoyen",
+  "centro": [
+   -23.24318155,
+   -64.27573635
+  ],
+  "tramos": 7,
+  "privadas": 0,
+  "nombres": [
+   "calle s/n"
+  ],
+  "tipos": {
+   "residential": 5
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   281448436,
+   281448437,
+   281448438,
+   292574029,
+   292574030
+  ],
+  "nodos": [
+   2854020417,
+   2854020419,
+   2854020420,
+   2854020421,
+   2854020423,
+   2854020425
+  ],
+  "una_esquina": false,
+  "carriles": 20
+ },
+ {
+  "modulo": "Comuna13CiudadAutono1",
+  "prov": "Ciudad Autónoma de Buenos Aires",
+  "muni": "Comuna 13",
+  "centro": [
+   -34.55057172857143,
+   -58.43024075714286
+  ],
+  "tramos": 6,
+  "privadas": 0,
+  "nombres": [
+   "Avenida Intendente Cantilo"
+  ],
+  "tipos": {
+   "secondary": 1,
+   "service": 3
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   221665826,
+   720045408,
+   720045409,
+   720045410
+  ],
+  "nodos": [
+   1258956104,
+   4424423571,
+   6758193078,
+   6758193080,
+   6758193081,
+   6758193082,
+   14235877051
+  ],
+  "una_esquina": false,
+  "carriles": 16
+ },
+ {
+  "modulo": "Comuna3CiudadAutono1",
+  "prov": "Ciudad Autónoma de Buenos Aires",
+  "muni": "Comuna 3",
+  "centro": [
+   -34.6096091,
+   -58.4086749
+  ],
+  "tramos": 5,
+  "privadas": 0,
+  "nombres": [
+   "Bartolomé Mitre"
+  ],
+  "tipos": {
+   "service": 5
+  },
+  "salidas_sin_paso": [
+   734034567,
+   1201808810
+  ],
+  "ways": [
+   111250542,
+   259072202,
+   1201809720,
+   1201809721,
+   1201809722
+  ],
+  "nodos": [
+   1436034209,
+   1627734546,
+   4477323986,
+   11142442165,
+   11142442166,
+   11142442167
+  ],
+  "una_esquina": false,
+  "carriles": 18
+ },
+ {
+  "modulo": "SanRamonDeLaNuevaOranSalta1",
+  "prov": "Salta",
+  "muni": "San Ramón de la Nueva Orán",
+  "centro": [
+   -23.13762812,
+   -64.30095198000001
+  ],
+  "tramos": 5,
+  "privadas": 0,
+  "nombres": [
+   "Alvarado"
+  ],
+  "tipos": {
+   "residential": 5
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   510001909,
+   587979657,
+   587979658,
+   1456035427,
+   1456035428
+  ],
+  "nodos": [
+   4991085220,
+   5616391553,
+   5616391554,
+   5616391555,
+   9575880228
+  ],
+  "una_esquina": false,
+  "carriles": 14
+ },
+ {
+  "modulo": "SanGenaroSantaFe1",
+  "prov": "Santa Fe",
+  "muni": "San Genaro",
+  "centro": [
+   -32.370483300000004,
+   -61.33961436
+  ],
+  "tramos": 4,
+  "privadas": 0,
+  "nombres": [
+   "Santa Fe"
+  ],
+  "tipos": {
+   "residential": 3
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   136077638,
+   890884218,
+   890884219
+  ],
+  "nodos": [
+   8280060871,
+   8280060872,
+   8280060873,
+   8280060874,
+   8280060875
+  ],
+  "una_esquina": false,
+  "carriles": 10
+ },
+ {
+  "modulo": "LujanBuenosAires1",
+  "prov": "Buenos Aires",
+  "muni": "Luján",
+  "centro": [
+   -34.57786945,
+   -59.016986175
+  ],
+  "tramos": 3,
+  "privadas": 0,
+  "nombres": [
+   "Acceso Oeste"
+  ],
+  "tipos": {
+   "motorway_link": 1,
+   "motorway": 2
+  },
+  "salidas_sin_paso": [
+   239702745
+  ],
+  "ways": [
+   85213585,
+   257580396,
+   257580398
+  ],
+  "nodos": [
+   988204772,
+   2630736571,
+   2630736573,
+   13406764566
+  ],
+  "una_esquina": false,
+  "carriles": 10
+ },
+ {
+  "modulo": "SanRamonDeLaNuevaOranSalta2",
+  "prov": "Salta",
+  "muni": "San Ramón de la Nueva Orán",
+  "centro": [
+   -23.128967466666666,
+   -64.29880843333333
+  ],
+  "tramos": 2,
+  "privadas": 0,
+  "nombres": [
+   "Natalio Roldan"
+  ],
+  "tipos": {
+   "residential": 2
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   386541947,
+   1039983580
+  ],
+  "nodos": [
+   6145521652,
+   9575880522,
+   9575880525
+  ],
+  "una_esquina": false,
+  "carriles": 8
+ },
+ {
+  "modulo": "LaMatanzaBuenosAires1",
+  "prov": "Buenos Aires",
+  "muni": "La Matanza",
+  "centro": [
+   -34.709329999999994,
+   -58.592881250000005
+  ],
+  "tramos": 2,
+  "privadas": 0,
+  "nombres": [
+   "Salviano"
+  ],
+  "tipos": {
+   "residential": 2
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   589005008,
+   1362346822
+  ],
+  "nodos": [
+   12613254875,
+   12613254881
+  ],
+  "una_esquina": false,
+  "carriles": 6
+ },
+ {
+  "modulo": "LaMatanzaBuenosAires2",
+  "prov": "Buenos Aires",
+  "muni": "La Matanza",
+  "centro": [
+   -34.71006935,
+   -58.59174405
+  ],
+  "tramos": 2,
+  "privadas": 0,
+  "nombres": [
+   "Bello"
+  ],
+  "tipos": {
+   "residential": 2
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   589005010,
+   1509647045
+  ],
+  "nodos": [
+   12613254862,
+   12613254866
+  ],
+  "una_esquina": false,
+  "carriles": 6
+ },
+ {
+  "modulo": "LaAdelaLaPampa1",
+  "prov": "La Pampa",
+  "muni": "La Adela",
+  "centro": [
+   -38.9862183,
+   -64.0909348
+  ],
+  "tramos": 2,
+  "privadas": 0,
+  "nombres": [
+   "Avenida Costanera"
+  ],
+  "tipos": {
+   "residential": 1,
+   "unclassified": 1
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   849033505,
+   1546083877
+  ],
+  "nodos": [
+   7921485795,
+   14062175673,
+   14062175675
+  ],
+  "una_esquina": false,
+  "carriles": 6
+ },
+ {
+  "modulo": "VillaLaAngosturaNeuquen1",
+  "prov": "Neuquén",
+  "muni": "Villa La Angostura",
+  "centro": [
+   -40.7578931,
+   -71.64047743333333
+  ],
+  "tramos": 2,
+  "privadas": 0,
+  "nombres": [
+   "Boulevard Mario Pascotto"
+  ],
+  "tipos": {
+   "living_street": 2
+  },
+  "salidas_sin_paso": [
+   623639081,
+   1433683649
+  ],
+  "ways": [
+   1433683650,
+   1433683651
+  ],
+  "nodos": [
+   5889476603,
+   13176210443,
+   13176210445
+  ],
+  "una_esquina": false,
+  "carriles": 6
+ },
+ {
+  "modulo": "SanNicolasBuenosAires1",
+  "prov": "Buenos Aires",
+  "muni": "San Nicolás",
+  "centro": [
+   -33.3592943,
+   -60.1942791
+  ],
+  "tramos": 1,
+  "privadas": 0,
+  "nombres": [
+   "Carlos María de Alvear"
+  ],
+  "tipos": {
+   "residential": 1
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   620383320
+  ],
+  "nodos": [
+   1389013852,
+   7247820575
+  ],
+  "una_esquina": false,
+  "carriles": 6
+ },
+ {
+  "modulo": "AzulBuenosAires1",
+  "prov": "Buenos Aires",
+  "muni": "Azul",
+  "centro": [
+   -36.7824646,
+   -59.8733776
+  ],
+  "tramos": 1,
+  "privadas": 0,
+  "nombres": [
+   "Alvear"
+  ],
+  "tipos": {
+   "residential": 1
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   687483880
+  ],
+  "nodos": [
+   6444393861,
+   6444393862
+  ],
+  "una_esquina": false,
+  "carriles": 6
+ },
+ {
+  "modulo": "JustinianoPosseCordoba1",
+  "prov": "Córdoba",
+  "muni": "Justiniano Posse",
+  "centro": [
+   -32.8824427,
+   -62.689795399999994
+  ],
+  "tramos": 1,
+  "privadas": 0,
+  "nombres": [
+   "Córdoba"
+  ],
+  "tipos": {
+   "residential": 1
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   784969399
+  ],
+  "nodos": [
+   1789085764,
+   7333773300
+  ],
+  "una_esquina": false,
+  "carriles": 4
+ },
+ {
+  "modulo": "VillaMercedesSanLuis3",
+  "prov": "San Luis",
+  "muni": "Villa Mercedes",
+  "centro": [
+   -33.6848858,
+   -65.43885599999999
+  ],
+  "tramos": 1,
+  "privadas": 0,
+  "nombres": [
+   "Felipe Vinuesa"
+  ],
+  "tipos": {
+   "unclassified": 1
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   858340731
+  ],
+  "nodos": [
+   8001573134,
+   8001573136
+  ],
+  "una_esquina": false,
+  "carriles": 6
+ },
+ {
+  "modulo": "VillaMercedesSanLuis4",
+  "prov": "San Luis",
+  "muni": "Villa Mercedes",
+  "centro": [
+   -33.66512415,
+   -65.43627165000001
+  ],
+  "tramos": 1,
+  "privadas": 0,
+  "nombres": [
+   "Intendente Landáburu"
+  ],
+  "tipos": {
+   "unclassified": 1
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   886784054
+  ],
+  "nodos": [
+   1923810975,
+   5727397095
+  ],
+  "una_esquina": false,
+  "carriles": 6
+ },
+ {
+  "modulo": "VillaMercedesSanLuis5",
+  "prov": "San Luis",
+  "muni": "Villa Mercedes",
+  "centro": [
+   -33.67786935,
+   -65.44452745000001
+  ],
+  "tramos": 1,
+  "privadas": 0,
+  "nombres": [
+   "Curupaytí"
+  ],
+  "tipos": {
+   "unclassified": 1
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   1172792246
+  ],
+  "nodos": [
+   10896808646,
+   10896808652
+  ],
+  "una_esquina": false,
+  "carriles": 6
+ },
+ {
+  "modulo": "VillaMercedesSanLuis6",
+  "prov": "San Luis",
+  "muni": "Villa Mercedes",
+  "centro": [
+   -33.68463815,
+   -65.44382300000001
+  ],
+  "tramos": 1,
+  "privadas": 0,
+  "nombres": [
+   "Córdoba"
+  ],
+  "tipos": {
+   "unclassified": 1
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   1172792262
+  ],
+  "nodos": [
+   10896808894,
+   10896808901
+  ],
+  "una_esquina": false,
+  "carriles": 6
+ },
+ {
+  "modulo": "RosarioSantaFe1",
+  "prov": "Santa Fe",
+  "muni": "Rosario",
+  "centro": [
+   -32.920526,
+   -60.66743605
+  ],
+  "tramos": 1,
+  "privadas": 1,
+  "nombres": [
+   "Domingo French"
+  ],
+  "tipos": {
+   "service": 1
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   1204768243
+  ],
+  "nodos": [
+   7234124366,
+   11165877212
+  ],
+  "una_esquina": false,
+  "carriles": 4
+ },
+ {
+  "modulo": "GeneralPueyrredonBuenosAires1",
+  "prov": "Buenos Aires",
+  "muni": "General Pueyrredón",
+  "centro": [
+   -38.01233135,
+   -57.53140845
+  ],
+  "tramos": 1,
+  "privadas": 0,
+  "nombres": [
+   "Acceso Estacionamiento Subterráneo"
+  ],
+  "tipos": {
+   "service": 1
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   1339967744
+  ],
+  "nodos": [
+   8192381630,
+   8192381631
+  ],
+  "una_esquina": false,
+  "carriles": 4
+ },
+ {
+  "modulo": "MerloBuenosAires1",
+  "prov": "Buenos Aires",
+  "muni": "Merlo",
+  "centro": [
+   -34.7023597,
+   -58.794065950000004
+  ],
+  "tramos": 1,
+  "privadas": 0,
+  "nombres": [
+   "Autopista Presidente Perón"
+  ],
+  "tipos": {
+   "unclassified": 1
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   1422947455
+  ],
+  "nodos": [
+   5539162302,
+   13076915956
+  ],
+  "una_esquina": false,
+  "carriles": 6
+ },
+ {
+  "modulo": "GeneralRocaRioNegro1",
+  "prov": "Río Negro",
+  "muni": "General Roca",
+  "centro": [
+   -39.02154245,
+   -67.59500525
+  ],
+  "tramos": 1,
+  "privadas": 0,
+  "nombres": [
+   "Moreno"
+  ],
+  "tipos": {
+   "residential": 1
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   1488859267
+  ],
+  "nodos": [
+   2085315571,
+   13647604061
+  ],
+  "una_esquina": false,
+  "carriles": 6
+ },
+ {
+  "modulo": "PilarBuenosAires1",
+  "prov": "Buenos Aires",
+  "muni": "Pilar",
+  "centro": [
+   -34.470407477777776,
+   -58.95492797777778
+  ],
+  "tramos": 56,
+  "privadas": 11,
+  "nombres": [],
+  "tipos": {
+   "residential": 3,
+   "service": 8,
+   "living_street": 13
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   528460466,
+   873114316,
+   873114320,
+   873114321,
+   873114322,
+   873114323,
+   873114324,
+   873114325,
+   873114326,
+   1050317020,
+   1050317021,
+   1050317022,
+   1050317023,
+   1050317024,
+   1050317025,
+   1050317026,
+   1370986045,
+   1370986046,
+   1370986047,
+   1370986048,
+   1370986049,
+   1370986050,
+   1370986051,
+   1370986052
+  ],
+  "nodos": [
+   3886545301,
+   3886545519,
+   3886545524,
+   8130386907,
+   8130386908,
+   8130386911,
+   8130386912,
+   8130386914,
+   8130386916,
+   8130402817,
+   8130402819,
+   8130402827,
+   8130402833,
+   8130402835,
+   8130402843,
+   8130402846,
+   8130402847,
+   8130402850,
+   8130402853,
+   8130402855,
+   9652127076,
+   9652127077,
+   9652127078,
+   9652127079,
+   9652127080,
+   9652127081,
+   9652127082,
+   9652127083,
+   9652127084,
+   9652127085,
+   9652127086,
+   9652127088,
+   9652127089,
+   9652127092,
+   12697559654,
+   12697559657,
+   12697559661,
+   12697559669,
+   12697559670,
+   12697559681,
+   12697559693,
+   12697566610,
+   12697566622,
+   12697566629,
+   12697566658
+  ],
+  "una_esquina": false,
+  "carriles": 114
+ },
+ {
+  "modulo": "SanJoseDeLosCerrillosSalta1",
+  "prov": "Salta",
+  "muni": "San José de los Cerrillos",
+  "centro": [
+   -24.91996834864865,
+   -65.48506913243243
+  ],
+  "tramos": 56,
+  "privadas": 0,
+  "nombres": [],
+  "tipos": {
+   "residential": 22
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   1041857813,
+   1041857814,
+   1041857816,
+   1041857817,
+   1041857818,
+   1041857819,
+   1041857820,
+   1041857821,
+   1041857822,
+   1041857823,
+   1191331063,
+   1191331064,
+   1191331065,
+   1191331066,
+   1191331067,
+   1191331068,
+   1191331069,
+   1191331070,
+   1191331071,
+   1191331072,
+   1571404315,
+   1589905104
+  ],
+  "nodos": [
+   9591310743,
+   9591310752,
+   9591310755,
+   9591310767,
+   9591310774,
+   9591310777,
+   9591310779,
+   9591310782,
+   9591310786,
+   9591310788,
+   9591310789,
+   9591310791,
+   9591310796,
+   9591310798,
+   9591310803,
+   9591310806,
+   9591310807,
+   9591310808,
+   9591310809,
+   9591310810,
+   9591310812,
+   11060834431,
+   11060834432,
+   11060834433,
+   11060834434,
+   11060834436,
+   11060834437,
+   11060834438,
+   11060834439,
+   11060834440,
+   11060834441,
+   11060834442,
+   11060834443,
+   11060834444,
+   11060834445,
+   11060834446,
+   11060834447
+  ],
+  "una_esquina": false,
+  "carriles": 114
+ },
+ {
+  "modulo": "RamalloBuenosAires1",
+  "prov": "Buenos Aires",
+  "muni": "Ramallo",
+  "centro": [
+   -33.48862091428572,
+   -60.06404463809523
+  ],
+  "tramos": 24,
+  "privadas": 13,
+  "nombres": [],
+  "tipos": {
+   "residential": 13
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   629602315,
+   629602316,
+   629602317,
+   629602318,
+   629602319,
+   629602320,
+   629602321,
+   629602322,
+   629602323,
+   629602324,
+   629602325,
+   629602326,
+   1345186958
+  ],
+  "nodos": [
+   5944076017,
+   5944076018,
+   5944076019,
+   5944076020,
+   5944076021,
+   5944076023,
+   5944076031,
+   5944076032,
+   5944076033,
+   5944076034,
+   5944076036,
+   5944076041,
+   5944076044,
+   5944076045,
+   5944076046,
+   5944076047,
+   5944076048,
+   5944076049,
+   5944076051,
+   12442063941,
+   12442063942
+  ],
+  "una_esquina": false,
+  "carriles": 52
+ },
+ {
+  "modulo": "Comuna5CiudadAutono1",
+  "prov": "Ciudad Autónoma de Buenos Aires",
+  "muni": "Comuna 5",
+  "centro": [
+   -34.635064799999995,
+   -58.4243371
+  ],
+  "tramos": 24,
+  "privadas": 0,
+  "nombres": [],
+  "tipos": {
+   "service": 9
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   662530801,
+   662530832,
+   1447702330,
+   1447702331,
+   1447702332,
+   1447702333,
+   1447702334,
+   1447702336,
+   1447702337
+  ],
+  "nodos": [
+   6202459435,
+   6202459482,
+   6202461185,
+   12084450973,
+   12084450980,
+   13283023650,
+   13283023651,
+   13283023652,
+   13283023653,
+   13283023654,
+   13283023655,
+   13283023656,
+   13283023657,
+   13283023658,
+   13283023659,
+   13283023664,
+   13283023665
+  ],
+  "una_esquina": false,
+  "carriles": 50
+ },
+ {
+  "modulo": "VillaMariaCordoba1",
+  "prov": "Córdoba",
+  "muni": "Villa María",
+  "centro": [
+   -32.40910387647059,
+   -63.20037797058824
+  ],
+  "tramos": 23,
+  "privadas": 10,
+  "nombres": [],
+  "tipos": {
+   "living_street": 10
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   385623310,
+   385623311,
+   385623312,
+   385623313,
+   385623315,
+   385623317,
+   385623318,
+   385623319,
+   385623320,
+   658942482
+  ],
+  "nodos": [
+   1896621166,
+   3889601379,
+   3889601383,
+   3889601384,
+   3889601386,
+   3889601387,
+   3889601389,
+   3889601409,
+   3889601410,
+   3889601418,
+   3889601420,
+   3889601448,
+   3889601450,
+   3889601451,
+   3889601454,
+   3889601456,
+   3889602357
+  ],
+  "una_esquina": false,
+  "carriles": 48
+ },
+ {
+  "modulo": "VillaMariaCordoba2",
+  "prov": "Córdoba",
+  "muni": "Villa María",
+  "centro": [
+   -32.4140646117647,
+   -63.232734782352935
+  ],
+  "tramos": 16,
+  "privadas": 0,
+  "nombres": [],
+  "tipos": {
+   "service": 10
+  },
+  "salidas_sin_paso": [
+   1067742094
+  ],
+  "ways": [
+   738608357,
+   738608358,
+   738608359,
+   738608360,
+   738608361,
+   738608362,
+   738608363,
+   1067742080,
+   1067742086,
+   1067742093
+  ],
+  "nodos": [
+   6916408628,
+   6916408634,
+   6916408635,
+   6916408636,
+   6916408637,
+   6916408638,
+   6916408639,
+   6916408640,
+   6916408641,
+   6916408642,
+   6916408643,
+   6916408644,
+   6916408645,
+   6916408646,
+   6916408647,
+   9802727149,
+   9802727151
+  ],
+  "una_esquina": false,
+  "carriles": 34
+ },
+ {
+  "modulo": "SanVicenteBuenosAires1",
+  "prov": "Buenos Aires",
+  "muni": "San Vicente",
+  "centro": [
+   -34.97849125454545,
+   -58.4952061
+  ],
+  "tramos": 15,
+  "privadas": 10,
+  "nombres": [],
+  "tipos": {
+   "residential": 10
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   555004573,
+   555004578,
+   555004581,
+   668102081,
+   668102082,
+   668102083,
+   668116599,
+   1356959539,
+   1356959540,
+   1356959541
+  ],
+  "nodos": [
+   5355645275,
+   5355645435,
+   5355645438,
+   5355645442,
+   6256115134,
+   6256115183,
+   6256119186,
+   6256119188,
+   6256119193,
+   6256119194,
+   6256119200
+  ],
+  "una_esquina": false,
+  "carriles": 34
+ },
+ {
+  "modulo": "AlbardonSanJuan1",
+  "prov": "San Juan",
+  "muni": "Albardón",
+  "centro": [
+   -31.41404786,
+   -68.48863217
+  ],
+  "tramos": 11,
+  "privadas": 5,
+  "nombres": [],
+  "tipos": {
+   "service": 6
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   1472722081,
+   1472722082,
+   1472722083,
+   1472722084,
+   1472722085,
+   1473715229
+  ],
+  "nodos": [
+   13512337634,
+   13512337638,
+   13512337644,
+   13512337646,
+   13512337647,
+   13512337649,
+   13512337650,
+   13512337651,
+   13512337653,
+   13520409234
+  ],
+  "una_esquina": false,
+  "carriles": 26
+ },
+ {
+  "modulo": "Comuna1CiudadAutono1",
+  "prov": "Ciudad Autónoma de Buenos Aires",
+  "muni": "Comuna 1",
+  "centro": [
+   -34.5873816625,
+   -58.374975
+  ],
+  "tramos": 10,
+  "privadas": 4,
+  "nombres": [],
+  "tipos": {
+   "service": 4
+  },
+  "salidas_sin_paso": [
+   52533032
+  ],
+  "ways": [
+   52533033,
+   52533035,
+   1087629564,
+   1091500710
+  ],
+  "nodos": [
+   310290959,
+   310291046,
+   667546688,
+   667546693,
+   9965183128,
+   9965183129,
+   9996582974,
+   9996582975
+  ],
+  "una_esquina": false,
+  "carriles": 24
+ },
+ {
+  "modulo": "PocitoSanJuan1",
+  "prov": "San Juan",
+  "muni": "Pocito",
+  "centro": [
+   -31.639664057142856,
+   -68.53489164285715
+  ],
+  "tramos": 10,
+  "privadas": 0,
+  "nombres": [],
+  "tipos": {
+   "living_street": 4
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   1162901096,
+   1162901097,
+   1162901098,
+   1162901099
+  ],
+  "nodos": [
+   10815197297,
+   10815197304,
+   10815197306,
+   10815197310,
+   10815197314,
+   10815197315,
+   10815197316
+  ],
+  "una_esquina": false,
+  "carriles": 22
+ },
+ {
+  "modulo": "CoronelDeMarinaLeonardoRosalesBuenosAires1",
+  "prov": "Buenos Aires",
+  "muni": "Coronel de Marina Leonardo Rosales",
+  "centro": [
+   -38.895276966666664,
+   -62.09890148333333
+  ],
+  "tramos": 6,
+  "privadas": 4,
+  "nombres": [],
+  "tipos": {
+   "service": 4
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   205064634,
+   787855222,
+   787855223,
+   787855224
+  ],
+  "nodos": [
+   2150377809,
+   7365898957,
+   7365898966,
+   7365898967,
+   7365898968,
+   7365898977
+  ],
+  "una_esquina": false,
+  "carriles": 14
+ },
+ {
+  "modulo": "Comuna15CiudadAutono1",
+  "prov": "Ciudad Autónoma de Buenos Aires",
+  "muni": "Comuna 15",
+  "centro": [
+   -34.59087444285715,
+   -58.47438092857143
+  ],
+  "tramos": 6,
+  "privadas": 0,
+  "nombres": [],
+  "tipos": {
+   "service": 4
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   1036894806,
+   1036894807,
+   1547525934,
+   1547525935
+  ],
+  "nodos": [
+   9552501779,
+   9552501780,
+   9552501781,
+   9552501782,
+   9552501783,
+   14075312740,
+   14075312741
+  ],
+  "una_esquina": false,
+  "carriles": 14
+ },
+ {
+  "modulo": "GeneralRodriguezBuenosAires1",
+  "prov": "Buenos Aires",
+  "muni": "General Rodríguez",
+  "centro": [
+   -34.6359483,
+   -58.94561462
+  ],
+  "tramos": 6,
+  "privadas": 0,
+  "nombres": [],
+  "tipos": {
+   "service": 4
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   1355930759,
+   1495383189,
+   1495383190,
+   1499234303
+  ],
+  "nodos": [
+   13700527576,
+   13700527579,
+   13700527587,
+   13700527588,
+   13700527590
+  ],
+  "una_esquina": false,
+  "carriles": 14
+ },
+ {
+  "modulo": "SanIsidroBuenosAires1",
+  "prov": "Buenos Aires",
+  "muni": "San Isidro",
+  "centro": [
+   -34.50781885,
+   -58.52710925
+  ],
+  "tramos": 3,
+  "privadas": 0,
+  "nombres": [],
+  "tipos": {
+   "service": 3
+  },
+  "salidas_sin_paso": [
+   1331962335
+  ],
+  "ways": [
+   414572273,
+   414572275,
+   414572276
+  ],
+  "nodos": [
+   4156977129,
+   4156977134,
+   4156977155,
+   4156977157
+  ],
+  "una_esquina": false,
+  "carriles": 10
+ },
+ {
+  "modulo": "SanJoseMisiones1",
+  "prov": "Misiones",
+  "muni": "San José",
+  "centro": [
+   -27.762140266666666,
+   -55.771441900000006
+  ],
+  "tramos": 3,
+  "privadas": 0,
+  "nombres": [],
+  "tipos": {
+   "service": 3
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   772759752,
+   772759753,
+   772759754
+  ],
+  "nodos": [
+   7214712046,
+   7214712047,
+   7214712048
+  ],
+  "una_esquina": false,
+  "carriles": 8
+ },
+ {
+  "modulo": "SanCarlosDeBarilocheRioNegro1",
+  "prov": "Río Negro",
+  "muni": "San Carlos de Bariloche",
+  "centro": [
+   -41.146951575,
+   -71.305203175
+  ],
+  "tramos": 3,
+  "privadas": 0,
+  "nombres": [],
+  "tipos": {
+   "service": 3
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   854069160,
+   854069161,
+   854069162
+  ],
+  "nodos": [
+   7965084067,
+   7965084069,
+   7965084070,
+   7965084071
+  ],
+  "una_esquina": false,
+  "carriles": 8
+ },
+ {
+  "modulo": "SanLorenzoSantaFe1",
+  "prov": "Santa Fe",
+  "muni": "San Lorenzo",
+  "centro": [
+   -32.734719525,
+   -60.730507825000004
+  ],
+  "tramos": 3,
+  "privadas": 3,
+  "nombres": [],
+  "tipos": {
+   "service": 3
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   1202817698,
+   1202817701,
+   1457021945
+  ],
+  "nodos": [
+   11150519142,
+   11150519144,
+   11150519163,
+   13362639324
+  ],
+  "una_esquina": false,
+  "carriles": 8
+ },
+ {
+  "modulo": "OlavarriaBuenosAires1",
+  "prov": "Buenos Aires",
+  "muni": "Olavarría",
+  "centro": [
+   -36.86028276666667,
+   -60.25150503333333
+  ],
+  "tramos": 2,
+  "privadas": 0,
+  "nombres": [],
+  "tipos": {
+   "service": 1
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   123976846
+  ],
+  "nodos": [
+   1380991656,
+   1380991722,
+   8285005576
+  ],
+  "una_esquina": false,
+  "carriles": 10
+ },
+ {
+  "modulo": "SanJoseDeLosCerrillosSalta2",
+  "prov": "Salta",
+  "muni": "San José de los Cerrillos",
+  "centro": [
+   -24.891476833333332,
+   -65.50338853333334
+  ],
+  "tramos": 2,
+  "privadas": 0,
+  "nombres": [],
+  "tipos": {
+   "motorway_link": 2
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   168257190,
+   1594189250
+  ],
+  "nodos": [
+   1795518627,
+   1795518638,
+   14488454107
+  ],
+  "una_esquina": false,
+  "carriles": 8
+ },
+ {
+  "modulo": "SaltaSalta1",
+  "prov": "Salta",
+  "muni": "Salta",
+  "centro": [
+   -24.797045733333334,
+   -65.362272
+  ],
+  "tramos": 2,
+  "privadas": 0,
+  "nombres": [],
+  "tipos": {
+   "residential": 1,
+   "service": 1
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   1217419006,
+   1328060504
+  ],
+  "nodos": [
+   2064047352,
+   11280289398,
+   12287387763
+  ],
+  "una_esquina": false,
+  "carriles": 10
+ },
+ {
+  "modulo": "Comuna1CiudadAutono2",
+  "prov": "Ciudad Autónoma de Buenos Aires",
+  "muni": "Comuna 1",
+  "centro": [
+   -34.60527603333333,
+   -58.38106266666667
+  ],
+  "tramos": 2,
+  "privadas": 2,
+  "nombres": [],
+  "tipos": {
+   "service": 2
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   1240196183,
+   1240196185
+  ],
+  "nodos": [
+   11522266672,
+   11522266679,
+   11522266680
+  ],
+  "una_esquina": false,
+  "carriles": 6
+ },
+ {
+  "modulo": "Comuna1CiudadAutono3",
+  "prov": "Ciudad Autónoma de Buenos Aires",
+  "muni": "Comuna 1",
+  "centro": [
+   -34.6017376,
+   -58.3842219
+  ],
+  "tramos": 1,
+  "privadas": 0,
+  "nombres": [],
+  "tipos": {
+   "service": 1
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   101107630
+  ],
+  "nodos": [
+   1167258245,
+   1167258267
+  ],
+  "una_esquina": false,
+  "carriles": 4
+ },
+ {
+  "modulo": "EzeizaBuenosAires1",
+  "prov": "Buenos Aires",
+  "muni": "Ezeiza",
+  "centro": [
+   -34.8642246,
+   -58.5807271
+  ],
+  "tramos": 1,
+  "privadas": 1,
+  "nombres": [],
+  "tipos": {
+   "residential": 1
+  },
+  "salidas_sin_paso": [
+   423050554
+  ],
+  "ways": [
+   646600735
+  ],
+  "nodos": [
+   4227643617,
+   6074756486
+  ],
+  "una_esquina": false,
+  "carriles": 6
+ },
+ {
+  "modulo": "Comuna10CiudadAutono1",
+  "prov": "Ciudad Autónoma de Buenos Aires",
+  "muni": "Comuna 10",
+  "centro": [
+   -34.6332201,
+   -58.52126665
+  ],
+  "tramos": 1,
+  "privadas": 0,
+  "nombres": [],
+  "tipos": {
+   "service": 1
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   679108075
+  ],
+  "nodos": [
+   6359092720,
+   6359092722
+  ],
+  "una_esquina": false,
+  "carriles": 4
+ },
+ {
+  "modulo": "GeneralSanMartinBuenosAires1",
+  "prov": "Buenos Aires",
+  "muni": "General San Martín",
+  "centro": [
+   -34.58772715,
+   -58.51984055
+  ],
+  "tramos": 1,
+  "privadas": 0,
+  "nombres": [],
+  "tipos": {
+   "service": 1
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   689042949
+  ],
+  "nodos": [
+   6463444093,
+   10815661555
+  ],
+  "una_esquina": false,
+  "carriles": 4
+ },
+ {
+  "modulo": "Comuna14CiudadAutono1",
+  "prov": "Ciudad Autónoma de Buenos Aires",
+  "muni": "Comuna 14",
+  "centro": [
+   -34.579618499999995,
+   -58.419697549999995
+  ],
+  "tramos": 1,
+  "privadas": 0,
+  "nombres": [],
+  "tipos": {
+   "service": 1
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   720786490
+  ],
+  "nodos": [
+   1637215905,
+   6763210702
+  ],
+  "una_esquina": false,
+  "carriles": 4
+ },
+ {
+  "modulo": "Comuna1CiudadAutono4",
+  "prov": "Ciudad Autónoma de Buenos Aires",
+  "muni": "Comuna 1",
+  "centro": [
+   -34.5935068,
+   -58.382562300000004
+  ],
+  "tramos": 1,
+  "privadas": 0,
+  "nombres": [],
+  "tipos": {
+   "service": 1
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   778956900
+  ],
+  "nodos": [
+   1295516952,
+   3175103666
+  ],
+  "una_esquina": false,
+  "carriles": 6
+ },
+ {
+  "modulo": "GeneralSanMartinBuenosAires2",
+  "prov": "Buenos Aires",
+  "muni": "General San Martín",
+  "centro": [
+   -34.58317255,
+   -58.537007
+  ],
+  "tramos": 1,
+  "privadas": 1,
+  "nombres": [],
+  "tipos": {
+   "service": 1
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   1143814399
+  ],
+  "nodos": [
+   10647923210,
+   10647923212
+  ],
+  "una_esquina": false,
+  "carriles": 4
+ },
+ {
+  "modulo": "GeneralSanMartinCordoba1",
+  "prov": "Córdoba",
+  "muni": "General San Martín",
+  "centro": [
+   -32.2599047,
+   -63.32929075
+  ],
+  "tramos": 1,
+  "privadas": 0,
+  "nombres": [],
+  "tipos": {
+   "track": 1
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   1225100696
+  ],
+  "nodos": [
+   11361090197,
+   11361090198
+  ],
+  "una_esquina": false,
+  "carriles": 4
+ },
+ {
+  "modulo": "Comuna12CiudadAutono1",
+  "prov": "Ciudad Autónoma de Buenos Aires",
+  "muni": "Comuna 12",
+  "centro": [
+   -34.54528535,
+   -58.48746345
+  ],
+  "tramos": 1,
+  "privadas": 1,
+  "nombres": [],
+  "tipos": {
+   "service": 1
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   1257684293
+  ],
+  "nodos": [
+   11692931499,
+   11692931501
+  ],
+  "una_esquina": false,
+  "carriles": 4
+ },
+ {
+  "modulo": "Comuna12CiudadAutono2",
+  "prov": "Ciudad Autónoma de Buenos Aires",
+  "muni": "Comuna 12",
+  "centro": [
+   -34.5477193,
+   -58.489514549999996
+  ],
+  "tramos": 1,
+  "privadas": 1,
+  "nombres": [],
+  "tipos": {
+   "service": 1
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   1257684304
+  ],
+  "nodos": [
+   11692931529,
+   11692931530
+  ],
+  "una_esquina": false,
+  "carriles": 4
+ },
+ {
+  "modulo": "VillaMercedesSanLuis7",
+  "prov": "San Luis",
+  "muni": "Villa Mercedes",
+  "centro": [
+   -33.677825600000006,
+   -65.4935903
+  ],
+  "tramos": 1,
+  "privadas": 0,
+  "nombres": [],
+  "tipos": {
+   "service": 1
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   1265393344
+  ],
+  "nodos": [
+   5728728106,
+   11754508446
+  ],
+  "una_esquina": false,
+  "carriles": 4
+ },
+ {
+  "modulo": "Comuna4CiudadAutono1",
+  "prov": "Ciudad Autónoma de Buenos Aires",
+  "muni": "Comuna 4",
+  "centro": [
+   -34.644976,
+   -58.3921989
+  ],
+  "tramos": 1,
+  "privadas": 0,
+  "nombres": [],
+  "tipos": {
+   "service": 1
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   1281209424
+  ],
+  "nodos": [
+   11891721088
+  ],
+  "una_esquina": false,
+  "carriles": 4
+ },
+ {
+  "modulo": "VillaGeneralBelgranoCordoba1",
+  "prov": "Córdoba",
+  "muni": "Villa General Belgrano",
+  "centro": [
+   -31.9841323,
+   -64.55126634999999
+  ],
+  "tramos": 1,
+  "privadas": 0,
+  "nombres": [],
+  "tipos": {
+   "service": 1
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   1284966404
+  ],
+  "nodos": [
+   6513391361,
+   11920536077
+  ],
+  "una_esquina": false,
+  "carriles": 4
+ },
+ {
+  "modulo": "MalaguenoCordoba1",
+  "prov": "Córdoba",
+  "muni": "Malagueño",
+  "centro": [
+   -31.4239808,
+   -64.45317195
+  ],
+  "tramos": 1,
+  "privadas": 0,
+  "nombres": [],
+  "tipos": {
+   "living_street": 1
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   1354777915
+  ],
+  "nodos": [
+   5302216939,
+   12537550662
+  ],
+  "una_esquina": false,
+  "carriles": 4
+ },
+ {
+  "modulo": "DeseadoSantaCruz1",
+  "prov": "Santa Cruz",
+  "muni": "Deseado",
+  "centro": [
+   -46.545847,
+   -68.9278117
+  ],
+  "tramos": 1,
+  "privadas": 0,
+  "nombres": [],
+  "tipos": {
+   "residential": 1
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   1416576095
+  ],
+  "nodos": [
+   13017705707
+  ],
+  "una_esquina": false,
+  "carriles": 4
+ },
+ {
+  "modulo": "GeneralRocaRioNegro2",
+  "prov": "Río Negro",
+  "muni": "General Roca",
+  "centro": [
+   -39.02610575,
+   -67.58666314999999
+  ],
+  "tramos": 1,
+  "privadas": 1,
+  "nombres": [],
+  "tipos": {
+   "service": 1
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   1446292023
+  ],
+  "nodos": [
+   13270394029,
+   13270394052
+  ],
+  "una_esquina": false,
+  "carriles": 4
+ },
+ {
+  "modulo": "VillaGobernadorGalvezSantaFe1",
+  "prov": "Santa Fe",
+  "muni": "Villa Gobernador Gálvez",
+  "centro": [
+   -33.0411171,
+   -60.6649983
+  ],
+  "tramos": 1,
+  "privadas": 1,
+  "nombres": [],
+  "tipos": {
+   "service": 1
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   1450868192
+  ],
+  "nodos": [
+   13306340612,
+   13306340616
+  ],
+  "una_esquina": false,
+  "carriles": 4
+ },
+ {
+  "modulo": "LaMatanzaBuenosAires3",
+  "prov": "Buenos Aires",
+  "muni": "La Matanza",
+  "centro": [
+   -34.7104071,
+   -58.47313705
+  ],
+  "tramos": 1,
+  "privadas": 1,
+  "nombres": [],
+  "tipos": {
+   "service": 1
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   1530263600
+  ],
+  "nodos": [
+   9051265978,
+   9051265979
+  ],
+  "una_esquina": false,
+  "carriles": 4
+ },
+ {
+  "modulo": "Comuna1CiudadAutono5",
+  "prov": "Ciudad Autónoma de Buenos Aires",
+  "muni": "Comuna 1",
+  "centro": [
+   -34.610072,
+   -58.3901973
+  ],
+  "tramos": 1,
+  "privadas": 0,
+  "nombres": [],
+  "tipos": {
+   "service": 1
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   1563654829
+  ],
+  "nodos": [
+   14212272028,
+   14212272044
+  ],
+  "una_esquina": false,
+  "carriles": 4
+ },
+ {
+  "modulo": "Comuna1CiudadAutono6",
+  "prov": "Ciudad Autónoma de Buenos Aires",
+  "muni": "Comuna 1",
+  "centro": [
+   -34.60947685,
+   -58.389022499999996
+  ],
+  "tramos": 1,
+  "privadas": 0,
+  "nombres": [],
+  "tipos": {
+   "service": 1
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   1563852498
+  ],
+  "nodos": [
+   1957798330,
+   1957798497
+  ],
+  "una_esquina": false,
+  "carriles": 4
+ },
+ {
+  "modulo": "VillaMariaCordoba3",
+  "prov": "Córdoba",
+  "muni": "Villa María",
+  "centro": [
+   -32.4233618,
+   -63.2322815
+  ],
+  "tramos": 3,
+  "privadas": 0,
+  "nombres": [
+   "Joaquín Víctor González",
+   "Walt Disney"
+  ],
+  "tipos": {
+   "residential": 3
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   105544159,
+   105546768,
+   1420725012
+  ],
+  "nodos": [
+   1215435250
+  ],
+  "una_esquina": true,
+  "carriles": 6
+ },
+ {
+  "modulo": "MendozaMendoza1",
+  "prov": "Mendoza",
+  "muni": "Mendoza",
+  "centro": [
+   -32.9023957,
+   -68.8516124
+  ],
+  "tramos": 2,
+  "privadas": 0,
+  "nombres": [
+   "Francisco Álvarez",
+   "Galileo Vitali"
+  ],
+  "tipos": {
+   "residential": 2
+  },
+  "salidas_sin_paso": [
+   93600439
+  ],
+  "ways": [
+   93600463,
+   158623803
+  ],
+  "nodos": [
+   1085863428
+  ],
+  "una_esquina": true,
+  "carriles": 4
+ },
+ {
+  "modulo": "VillaMercedesSanLuis8",
+  "prov": "San Luis",
+  "muni": "Villa Mercedes",
+  "centro": [
+   -33.689524,
+   -65.4390645
+  ],
+  "tramos": 2,
+  "privadas": 0,
+  "nombres": [
+   "Edison",
+   "Granaderos Puntanos"
+  ],
+  "tipos": {
+   "residential": 2
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   178662573,
+   748906448
+  ],
+  "nodos": [
+   1890119332
+  ],
+  "una_esquina": true,
+  "carriles": 4
+ },
+ {
+  "modulo": "VillaMercedesSanLuis9",
+  "prov": "San Luis",
+  "muni": "Villa Mercedes",
+  "centro": [
+   -33.6495872,
+   -65.4692604
+  ],
+  "tramos": 2,
+  "privadas": 0,
+  "nombres": [
+   "Gobernador Víctor Endeiza",
+   "San Lorenzo"
+  ],
+  "tipos": {
+   "residential": 2
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   603459877,
+   603459880
+  ],
+  "nodos": [
+   5728645946
+  ],
+  "una_esquina": true,
+  "carriles": 4
+ },
+ {
+  "modulo": "LaPlataBuenosAires1",
+  "prov": "Buenos Aires",
+  "muni": "La Plata",
+  "centro": [
+   -34.9049377,
+   -57.9337056
+  ],
+  "tramos": 2,
+  "privadas": 0,
+  "nombres": [
+   "Calle 120"
+  ],
+  "tipos": {
+   "unclassified": 2
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   51104676,
+   265789054
+  ],
+  "nodos": [
+   512881743
+  ],
+  "una_esquina": true,
+  "carriles": 4
+ },
+ {
+  "modulo": "TafiViejoTucuman1",
+  "prov": "Tucumán",
+  "muni": "Tafí Viejo",
+  "centro": [
+   -26.7263387,
+   -65.2512396
+  ],
+  "tramos": 1,
+  "privadas": 0,
+  "nombres": [
+   "Cochabamba"
+  ],
+  "tipos": {
+   "residential": 1
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   106970328
+  ],
+  "nodos": [
+   1229980694
+  ],
+  "una_esquina": true,
+  "carriles": 2
+ },
+ {
+  "modulo": "LomasDeZamoraBuenosAires1",
+  "prov": "Buenos Aires",
+  "muni": "Lomas de Zamora",
+  "centro": [
+   -34.6916357,
+   -58.4465631
+  ],
+  "tramos": 1,
+  "privadas": 0,
+  "nombres": [
+   "Misiones"
+  ],
+  "tipos": {
+   "living_street": 1
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   114009779
+  ],
+  "nodos": [
+   1292093681
+  ],
+  "una_esquina": true,
+  "carriles": 2
+ },
+ {
+  "modulo": "CorzuelaChaco1",
+  "prov": "Chaco",
+  "muni": "Corzuela",
+  "centro": [
+   -26.9673058,
+   -60.9656515
+  ],
+  "tramos": 1,
+  "privadas": 0,
+  "nombres": [
+   "Potosi"
+  ],
+  "tipos": {
+   "residential": 1
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   121944280
+  ],
+  "nodos": [
+   7502431102
+  ],
+  "una_esquina": true,
+  "carriles": 2
+ },
+ {
+  "modulo": "OlavarriaBuenosAires2",
+  "prov": "Buenos Aires",
+  "muni": "Olavarría",
+  "centro": [
+   -36.9229773,
+   -60.3134632
+  ],
+  "tramos": 1,
+  "privadas": 0,
+  "nombres": [
+   "24 bis"
+  ],
+  "tipos": {
+   "residential": 1
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   123150662
+  ],
+  "nodos": [
+   11744976986
+  ],
+  "una_esquina": true,
+  "carriles": 2
+ },
+ {
+  "modulo": "AlcortaSantaFe1",
+  "prov": "Santa Fe",
+  "muni": "Alcorta",
+  "centro": [
+   -33.5334274,
+   -61.1170027
+  ],
+  "tramos": 1,
+  "privadas": 0,
+  "nombres": [
+   "Reconquista"
+  ],
+  "tipos": {
+   "residential": 1
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   129813709
+  ],
+  "nodos": [
+   9851856931
+  ],
+  "una_esquina": true,
+  "carriles": 2
+ },
+ {
+  "modulo": "RosarioDeLaFronteraSalta1",
+  "prov": "Salta",
+  "muni": "Rosario de la Frontera",
+  "centro": [
+   -25.8026937,
+   -64.9715596
+  ],
+  "tramos": 1,
+  "privadas": 0,
+  "nombres": [
+   "Salta"
+  ],
+  "tipos": {
+   "residential": 1
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   131015811
+  ],
+  "nodos": [
+   11693480914
+  ],
+  "una_esquina": true,
+  "carriles": 2
+ },
+ {
+  "modulo": "DiamanteEntreRios1",
+  "prov": "Entre Ríos",
+  "muni": "Diamante",
+  "centro": [
+   -32.066152,
+   -60.6495981
+  ],
+  "tramos": 1,
+  "privadas": 0,
+  "nombres": [
+   "Eva Perón"
+  ],
+  "tipos": {
+   "residential": 1
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   136068769
+  ],
+  "nodos": [
+   1493196711
+  ],
+  "una_esquina": true,
+  "carriles": 2
+ },
+ {
+  "modulo": "TancachaCordoba1",
+  "prov": "Córdoba",
+  "muni": "Tancacha",
+  "centro": [
+   -32.240191,
+   -63.9871667
+  ],
+  "tramos": 1,
+  "privadas": 0,
+  "nombres": [
+   "Córdoba"
+  ],
+  "tipos": {
+   "residential": 1
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   137569147
+  ],
+  "nodos": [
+   1508831815
+  ],
+  "una_esquina": true,
+  "carriles": 2
+ },
+ {
+  "modulo": "TancachaCordoba2",
+  "prov": "Córdoba",
+  "muni": "Tancacha",
+  "centro": [
+   -32.2412267,
+   -63.9872538
+  ],
+  "tramos": 1,
+  "privadas": 0,
+  "nombres": [
+   "Tucumán"
+  ],
+  "tipos": {
+   "residential": 1
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   137569161
+  ],
+  "nodos": [
+   7374105619
+  ],
+  "una_esquina": true,
+  "carriles": 2
+ },
+ {
+  "modulo": "VillaDeMerloSanLuis1",
+  "prov": "San Luis",
+  "muni": "Villa de Merlo",
+  "centro": [
+   -32.3420262,
+   -65.0086812
+  ],
+  "tramos": 1,
+  "privadas": 0,
+  "nombres": [
+   "Pedernera"
+  ],
+  "tipos": {
+   "residential": 1
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   186088550
+  ],
+  "nodos": [
+   1967929673
+  ],
+  "una_esquina": true,
+  "carriles": 2
+ },
+ {
+  "modulo": "TancachaCordoba3",
+  "prov": "Córdoba",
+  "muni": "Tancacha",
+  "centro": [
+   -32.2332449,
+   -63.9825229
+  ],
+  "tramos": 1,
+  "privadas": 0,
+  "nombres": [
+   "Manuel Belgrano"
+  ],
+  "tipos": {
+   "residential": 1
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   188594286
+  ],
+  "nodos": [
+   2021667909
+  ],
+  "una_esquina": true,
+  "carriles": 2
+ },
+ {
+  "modulo": "TancachaCordoba4",
+  "prov": "Córdoba",
+  "muni": "Tancacha",
+  "centro": [
+   -32.230819,
+   -63.9804757
+  ],
+  "tramos": 1,
+  "privadas": 0,
+  "nombres": [
+   "Rivadavia"
+  ],
+  "tipos": {
+   "residential": 1
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   191582807
+  ],
+  "nodos": [
+   2318842628
+  ],
+  "una_esquina": true,
+  "carriles": 2
+ },
+ {
+  "modulo": "FormosaFormosa1",
+  "prov": "Formosa",
+  "muni": "Formosa",
+  "centro": [
+   -26.1688382,
+   -58.1744119
+  ],
+  "tramos": 1,
+  "privadas": 0,
+  "nombres": [
+   "Uruguay"
+  ],
+  "tipos": {
+   "residential": 1
+  },
+  "salidas_sin_paso": [
+   1296789363
+  ],
+  "ways": [
+   244427086
+  ],
+  "nodos": [
+   1253110211
+  ],
+  "una_esquina": true,
+  "carriles": 2
+ },
+ {
+  "modulo": "ChacabucoBuenosAires1",
+  "prov": "Buenos Aires",
+  "muni": "Chacabuco",
+  "centro": [
+   -34.6289755,
+   -60.4632018
+  ],
+  "tramos": 1,
+  "privadas": 0,
+  "nombres": [
+   "F. Bravo"
+  ],
+  "tipos": {
+   "residential": 1
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   248349157
+  ],
+  "nodos": [
+   2551441301
+  ],
+  "una_esquina": true,
+  "carriles": 2
+ },
+ {
+  "modulo": "ChacabucoBuenosAires2",
+  "prov": "Buenos Aires",
+  "muni": "Chacabuco",
+  "centro": [
+   -34.6293561,
+   -60.4660189
+  ],
+  "tramos": 1,
+  "privadas": 0,
+  "nombres": [
+   "Mármol"
+  ],
+  "tipos": {
+   "residential": 1
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   248349175
+  ],
+  "nodos": [
+   2551441325
+  ],
+  "una_esquina": true,
+  "carriles": 2
+ },
+ {
+  "modulo": "CapitalSantiagoDelE1",
+  "prov": "Santiago del Estero",
+  "muni": "Capital",
+  "centro": [
+   -27.8178525,
+   -64.3022806
+  ],
+  "tramos": 1,
+  "privadas": 0,
+  "nombres": [
+   "Departamento Copo"
+  ],
+  "tipos": {
+   "residential": 1
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   288995036
+  ],
+  "nodos": [
+   9239038737
+  ],
+  "una_esquina": true,
+  "carriles": 2
+ },
+ {
+  "modulo": "VillaMercedesSanLuis10",
+  "prov": "San Luis",
+  "muni": "Villa Mercedes",
+  "centro": [
+   -33.691989,
+   -65.4375041
+  ],
+  "tramos": 1,
+  "privadas": 0,
+  "nombres": [
+   "Comisario Juán Ángel Pirker"
+  ],
+  "tipos": {
+   "residential": 1
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   603453722
+  ],
+  "nodos": [
+   9503226766
+  ],
+  "una_esquina": true,
+  "carriles": 2
+ },
+ {
+  "modulo": "OncativoCordoba1",
+  "prov": "Córdoba",
+  "muni": "Oncativo",
+  "centro": [
+   -31.9306767,
+   -63.6816353
+  ],
+  "tramos": 1,
+  "privadas": 0,
+  "nombres": [
+   "Combatientes En Malvinas"
+  ],
+  "tipos": {
+   "residential": 1
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   682467660
+  ],
+  "nodos": [
+   7349867121
+  ],
+  "una_esquina": true,
+  "carriles": 2
+ },
+ {
+  "modulo": "RioCeballosCordoba1",
+  "prov": "Córdoba",
+  "muni": "Río Ceballos",
+  "centro": [
+   -31.2010752,
+   -64.2889586
+  ],
+  "tramos": 1,
+  "privadas": 0,
+  "nombres": [
+   "Calle 36"
+  ],
+  "tipos": {
+   "residential": 1
+  },
+  "salidas_sin_paso": [
+   1476842003
+  ],
+  "ways": [
+   792783004
+  ],
+  "nodos": [
+   13545974977
+  ],
+  "una_esquina": true,
+  "carriles": 2
+ },
+ {
+  "modulo": "VillaMercedesSanLuis11",
+  "prov": "San Luis",
+  "muni": "Villa Mercedes",
+  "centro": [
+   -33.6741639,
+   -65.4354246
+  ],
+  "tramos": 1,
+  "privadas": 0,
+  "nombres": [
+   "Felipe Vinuesa"
+  ],
+  "tipos": {
+   "unclassified": 1
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   1172792239
+  ],
+  "nodos": [
+   9503226628
+  ],
+  "una_esquina": true,
+  "carriles": 2
+ },
+ {
+  "modulo": "VillaMercedesSanLuis12",
+  "prov": "San Luis",
+  "muni": "Villa Mercedes",
+  "centro": [
+   -33.701898,
+   -65.4157916
+  ],
+  "tramos": 1,
+  "privadas": 0,
+  "nombres": [
+   "Zoilo Concha"
+  ],
+  "tipos": {
+   "unclassified": 1
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   1172826062
+  ],
+  "nodos": [
+   10897162290
+  ],
+  "una_esquina": true,
+  "carriles": 2
+ },
+ {
+  "modulo": "Comuna4CiudadAutono2",
+  "prov": "Ciudad Autónoma de Buenos Aires",
+  "muni": "Comuna 4",
+  "centro": [
+   -34.639397,
+   -58.3617988
+  ],
+  "tramos": 1,
+  "privadas": 0,
+  "nombres": [
+   "Del Valle Iberlucea"
+  ],
+  "tipos": {
+   "residential": 1
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   1320487761
+  ],
+  "nodos": [
+   206112420
+  ],
+  "una_esquina": true,
+  "carriles": 2
+ },
+ {
+  "modulo": "SanSalvadorDeJujuyJujuy1",
+  "prov": "Jujuy",
+  "muni": "San Salvador de Jujuy",
+  "centro": [
+   -24.1937977,
+   -65.3025746
+  ],
+  "tramos": 1,
+  "privadas": 0,
+  "nombres": [
+   "Río Pilcomayo"
+  ],
+  "tipos": {
+   "residential": 1
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   1346975126
+  ],
+  "nodos": [
+   4319922777
+  ],
+  "una_esquina": true,
+  "carriles": 2
+ },
+ {
+  "modulo": "VillaMercedesSanLuis13",
+  "prov": "San Luis",
+  "muni": "Villa Mercedes",
+  "centro": [
+   -33.652272,
+   -65.4393011
+  ],
+  "tramos": 1,
+  "privadas": 0,
+  "nombres": [
+   "Doctor Claudio Quiroga Villegas"
+  ],
+  "tipos": {
+   "unclassified": 1
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   1362870704
+  ],
+  "nodos": [
+   12618428262
+  ],
+  "una_esquina": true,
+  "carriles": 2
+ },
+ {
+  "modulo": "RosarioSantaFe2",
+  "prov": "Santa Fe",
+  "muni": "Rosario",
+  "centro": [
+   -32.8949552,
+   -60.740213
+  ],
+  "tramos": 1,
+  "privadas": 0,
+  "nombres": [
+   "Baigorria"
+  ],
+  "tipos": {
+   "residential": 1
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   1452480281
+  ],
+  "nodos": [
+   13320320036
+  ],
+  "una_esquina": true,
+  "carriles": 2
+ },
+ {
+  "modulo": "ItuzaingoBuenosAires1",
+  "prov": "Buenos Aires",
+  "muni": "Ituzaingó",
+  "centro": [
+   -34.658886,
+   -58.6644253
+  ],
+  "tramos": 1,
+  "privadas": 0,
+  "nombres": [
+   "Juncal"
+  ],
+  "tipos": {
+   "residential": 1
+  },
+  "salidas_sin_paso": [
+   1479481189
+  ],
+  "ways": [
+   1479481190
+  ],
+  "nodos": [
+   13571682549
+  ],
+  "una_esquina": true,
+  "carriles": 2
+ },
+ {
+  "modulo": "GuaymallenMendoza1",
+  "prov": "Mendoza",
+  "muni": "Guaymallén",
+  "centro": [
+   -32.9186301,
+   -68.7893563
+  ],
+  "tramos": 1,
+  "privadas": 0,
+  "nombres": [
+   "Lateral Oeste Urquiza"
+  ],
+  "tipos": {
+   "living_street": 1
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   1533120951
+  ],
+  "nodos": [
+   13971390716
+  ],
+  "una_esquina": true,
+  "carriles": 2
+ },
+ {
+  "modulo": "BarranquerasChaco1",
+  "prov": "Chaco",
+  "muni": "Barranqueras",
+  "centro": [
+   -27.4725551,
+   -58.9158656
+  ],
+  "tramos": 1,
+  "privadas": 0,
+  "nombres": [
+   "Avenida Diagonal Las Piedras"
+  ],
+  "tipos": {
+   "tertiary": 1
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   1572331827
+  ],
+  "nodos": [
+   14324366847
+  ],
+  "una_esquina": true,
+  "carriles": 2
+ },
+ {
+  "modulo": "MalaguenoCordoba2",
+  "prov": "Córdoba",
+  "muni": "Malagueño",
+  "centro": [
+   -31.4803967,
+   -64.3214464
+  ],
+  "tramos": 2,
+  "privadas": 0,
+  "nombres": [],
+  "tipos": {
+   "residential": 2
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   1503403495,
+   1503403500
+  ],
+  "nodos": [
+   13759058558
+  ],
+  "una_esquina": true,
+  "carriles": 4
+ },
+ {
+  "modulo": "CordobaCordoba1",
+  "prov": "Córdoba",
+  "muni": "Córdoba",
+  "centro": [
+   -31.3204393,
+   -64.2428305
+  ],
+  "tramos": 1,
+  "privadas": 0,
+  "nombres": [],
+  "tipos": {
+   "living_street": 1
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   636047853
+  ],
+  "nodos": [
+   12850544135
+  ],
+  "una_esquina": true,
+  "carriles": 2
+ },
+ {
+  "modulo": "IbarluceaSantaFe1",
+  "prov": "Santa Fe",
+  "muni": "Ibarlucea",
+  "centro": [
+   -32.855534,
+   -60.7988697
+  ],
+  "tramos": 1,
+  "privadas": 0,
+  "nombres": [],
+  "tipos": {
+   "residential": 1
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   1245887405
+  ],
+  "nodos": [
+   11582373898
+  ],
+  "una_esquina": true,
+  "carriles": 2
+ },
+ {
+  "modulo": "MendozaMendoza2",
+  "prov": "Mendoza",
+  "muni": "Mendoza",
+  "centro": [
+   -32.8864414,
+   -68.8631622
+  ],
+  "tramos": 1,
+  "privadas": 0,
+  "nombres": [],
+  "tipos": {
+   "primary": 1
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   1256758491
+  ],
+  "nodos": [
+   14331701691
+  ],
+  "una_esquina": true,
+  "carriles": 2
+ },
+ {
+  "modulo": "RawsonSanJuan1",
+  "prov": "San Juan",
+  "muni": "Rawson",
+  "centro": [
+   -31.547746,
+   -68.602904
+  ],
+  "tramos": 1,
+  "privadas": 0,
+  "nombres": [],
+  "tipos": {
+   "residential": 1
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   1305265081
+  ],
+  "nodos": [
+   12089128517
+  ],
+  "una_esquina": true,
+  "carriles": 2
+ },
+ {
+  "modulo": "AlbardonSanJuan2",
+  "prov": "San Juan",
+  "muni": "Albardón",
+  "centro": [
+   -31.4373116,
+   -68.4827044
+  ],
+  "tramos": 1,
+  "privadas": 0,
+  "nombres": [],
+  "tipos": {
+   "living_street": 1
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   1465120414
+  ],
+  "nodos": [
+   13437907729
+  ],
+  "una_esquina": true,
+  "carriles": 2
+ },
+ {
+  "modulo": "CordobaCordoba2",
+  "prov": "Córdoba",
+  "muni": "Córdoba",
+  "centro": [
+   -31.4715172,
+   -64.294891
+  ],
+  "tramos": 1,
+  "privadas": 0,
+  "nombres": [],
+  "tipos": {
+   "residential": 1
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   1498673368
+  ],
+  "nodos": [
+   13724376917
+  ],
+  "una_esquina": true,
+  "carriles": 2
+ },
+ {
+  "modulo": "MalaguenoCordoba3",
+  "prov": "Córdoba",
+  "muni": "Malagueño",
+  "centro": [
+   -31.4867757,
+   -64.3165194
+  ],
+  "tramos": 1,
+  "privadas": 0,
+  "nombres": [],
+  "tipos": {
+   "residential": 1
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   1502870239
+  ],
+  "nodos": [
+   13759058384
+  ],
+  "una_esquina": true,
+  "carriles": 2
+ },
+ {
+  "modulo": "MalaguenoCordoba4",
+  "prov": "Córdoba",
+  "muni": "Malagueño",
+  "centro": [
+   -31.4920637,
+   -64.3099134
+  ],
+  "tramos": 1,
+  "privadas": 0,
+  "nombres": [],
+  "tipos": {
+   "residential": 1
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   1503403405
+  ],
+  "nodos": [
+   13759058358
+  ],
+  "una_esquina": true,
+  "carriles": 2
+ },
+ {
+  "modulo": "MalaguenoCordoba5",
+  "prov": "Córdoba",
+  "muni": "Malagueño",
+  "centro": [
+   -31.4866837,
+   -64.3163901
+  ],
+  "tramos": 1,
+  "privadas": 0,
+  "nombres": [],
+  "tipos": {
+   "residential": 1
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   1503403424
+  ],
+  "nodos": [
+   13759058386
+  ],
+  "una_esquina": true,
+  "carriles": 2
+ },
+ {
+  "modulo": "UllumSanJuan1",
+  "prov": "San Juan",
+  "muni": "Ullum",
+  "centro": [
+   -31.4647385,
+   -68.7366704
+  ],
+  "tramos": 1,
+  "privadas": 0,
+  "nombres": [],
+  "tipos": {
+   "residential": 1
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   1523130251
+  ],
+  "nodos": [
+   12926921519
+  ],
+  "una_esquina": true,
+  "carriles": 2
+ },
+ {
+  "modulo": "CordobaCordoba3",
+  "prov": "Córdoba",
+  "muni": "Córdoba",
+  "centro": [
+   -31.4383736,
+   -64.2745189
+  ],
+  "tramos": 1,
+  "privadas": 0,
+  "nombres": [],
+  "tipos": {
+   "residential": 1
+  },
+  "salidas_sin_paso": [
+   990154329
+  ],
+  "ways": [
+   1524213100
+  ],
+  "nodos": [
+   9149968987
+  ],
+  "una_esquina": true,
+  "carriles": 2
+ },
+ {
+  "modulo": "TigreBuenosAires1",
+  "prov": "Buenos Aires",
+  "muni": "Tigre",
+  "centro": [
+   -34.425352,
+   -58.5830241
+  ],
+  "tramos": 1,
+  "privadas": 0,
+  "nombres": [],
+  "tipos": {
+   "residential": 1
+  },
+  "salidas_sin_paso": [
+   158623797
+  ],
+  "ways": [
+   1545251356
+  ],
+  "nodos": [
+   14055037343
+  ],
+  "una_esquina": true,
+  "carriles": 2
+ },
+ {
+  "modulo": "CampanaBuenosAires1",
+  "prov": "Buenos Aires",
+  "muni": "Campana",
+  "centro": [
+   -34.2932965,
+   -58.9086096
+  ],
+  "tramos": 1,
+  "privadas": 0,
+  "nombres": [],
+  "tipos": {
+   "residential": 1
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   1589022818
+  ],
+  "nodos": [
+   14448123224
+  ],
+  "una_esquina": true,
+  "carriles": 2
+ },
+ {
+  "modulo": "CampanaBuenosAires2",
+  "prov": "Buenos Aires",
+  "muni": "Campana",
+  "centro": [
+   -34.2901377,
+   -58.9123971
+  ],
+  "tramos": 1,
+  "privadas": 0,
+  "nombres": [],
+  "tipos": {
+   "residential": 1
+  },
+  "salidas_sin_paso": [],
+  "ways": [
+   1589022819
+  ],
+  "nodos": [
+   14448081716
+  ],
+  "una_esquina": true,
+  "carriles": 2
+ }
+]
