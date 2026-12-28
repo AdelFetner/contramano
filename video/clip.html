@@ -1,0 +1,70 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Video de Contramano</title>
+<style>@font-face{font-family:Figtree;src:url(Figtree.ttf);font-weight:300 900}body{margin:0;background:#888}canvas{display:block;height:min(100vh,1080px)}</style><canvas id="c" width="1080" height="1080"></canvas>
+<script src="../web/reglas.js"></script><script src="../web/zonas.js"></script><script src="../web/puntos.js"></script><script src="../web/fronteras.js"></script><script src="../web/casas/san-ramon-de-la-nueva-oran.js"></script><script src="escena.js"></script>
+<script>
+/* 11,8 segundos, cuadrado. cuadro(t) dibuja el instante t y nada más, así se puede grabar cuadro por cuadro. */
+const E = Escena, c = document.getElementById('c'), x = c.getContext('2d'), W = 1080, H = 1080, TOPE = 262, GRIS = '#566b78', DURA = 11.8;
+const z = ZONAS.find(q => q.id === 'san-ramon-de-la-nueva-oran'), e = E.armar(z), car = e.red.carriles;
+const pais = new Image(); pais.src = '../web/pais.webp'; const listo = Promise.all([document.fonts.load('600 40px Figtree'), document.fonts.load('500 40px Figtree'), pais.decode()]);
+const lim = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), tramo = (t, a, b) => lim((t - a) / (b - a)), sale = u => 1 - (1 - u) ** 3, salto = u => u <= 0 ? 0 : u >= 1 ? 1 : 1 + 2.4 * (u - 1) ** 3 + 1.4 * (u - 1) ** 2;
+const letra = (p, t) => { x.font = `${p} ${t}px Figtree`; };
+function texto(t, tx, ty, tam, color, u = 1, peso = 600) { if (u <= 0) return; const s = sale(lim(u)); x.globalAlpha = s; letra(peso, tam); x.textAlign = 'left'; x.textBaseline = 'alphabetic'; x.fillStyle = color; x.fillText(t, tx, ty + (1 - s) * 26); x.globalAlpha = 1; }
+const titular = (t, sub, color, u) => { texto(t, 60, 142, 82, color, u); texto(sub, 62, 208, 42, GRIS, u, 500); };
+
+/* 1. La trampa: entra, prueba y no hay salida */
+const ruta = (() => { const p = []; for (const id of [38, 100, 140, 103]) p.push(...car[id].pts.slice(p.length ? 1 : 0)); const l = [0]; for (let i = 1; i < p.length; i++) l.push(l[i - 1] + Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1])); return { p, l, largo: l[l.length - 1] }; })();
+const en = s => { const { p, l } = ruta; s = lim(s, 0, ruta.largo); let i = 1; while (i < l.length - 1 && l[i] < s) i++; const u = (s - l[i - 1]) / (l[i] - l[i - 1] || 1); return [p[i - 1][0] + (p[i][0] - p[i - 1][0]) * u, p[i - 1][1] + (p[i][1] - p[i - 1][1]) * u]; };
+const S0 = car[38].largo * .7, LLEGA = 3.1, s_ = t => S0 + (ruta.largo - S0) * lim(t / LLEGA), cuando = s => (s - S0) / (ruta.largo - S0) * LLEGA;
+const CARTELES = [[39, cuando(car[38].largo) + .12], [93, cuando(car[38].largo + car[100].largo) - .12], [141, cuando(car[38].largo + car[100].largo + car[140].largo) - .02], [41, LLEGA - .05]];
+function trampa(t) {
+  const s = s_(t), p = en(s), a = en(s - 34), b = en(s + 34), pts = []; for (let q = 0; q < s; q += 12) pts.push(en(q)); pts.push(p);
+  const zoom = .86 + .05 * sale(tramo(t, 3.2, 4.4)), cam = { x: 40, y: 2, e: zoom, px: .5, py: (TOPE + (H - TOPE) / 2) / H };
+  const rojo = e.fin * tramo(t, 3.3, 4.05) ** 1.3; E.dibujar(x, W, H, e, cam, { rojo: rojo >= e.fin ? 99 : rojo, rastro: pts, auto: { x: p[0], y: p[1], r: Math.atan2(b[1] - a[1], b[0] - a[0]), l: 92 } });
+  for (const [id, cu] of CARTELES) { const u = salto(tramo(t, cu, cu + .22)); if (!u) continue; const q = E.enPunto(car[id], 135); E.contramano(x, (q.x - cam.x) * zoom + W * cam.px, (q.y - cam.y) * zoom + H * cam.py, 40 * u); }
+  x.fillStyle = '#fff'; x.fillRect(0, 0, W, TOPE);
+  if (t < 1.15) titular('Entrás a este barrio.', 'Orán, Salta', E.TINTA, 1); else if (t < 3.3) titular('Buscás la salida.', 'Todo es contramano', E.TINTA, tramo(t, 1.15, 1.3)); else titular('No podés salir.', 'Según el mapa, no hay forma legal', E.ROJO, tramo(t, 3.3, 3.45));
+}
+
+/* 2. La velocidad: el auto acelera y siempre es multa */
+const PASOS = [[0, 0], [.35, 0], [.75, 15], [1.3, 15], [1.55, 25], [2.2, 25], [2.5, 45], [3.9, 52]];
+function velocidad(t) {
+  let v = 0; for (let i = 1; i < PASOS.length; i++) if (t >= PASOS[i - 1][0]) { const [a, m] = PASOS[i - 1], [b, n] = PASOS[i], u = tramo(t, a, b); v = m + (n - m) * u * u * (3 - 2 * u); }
+  x.fillStyle = '#eff4f6'; x.fillRect(0, 0, W, H); x.fillStyle = '#fff'; x.fillRect(0, 0, W, TOPE);
+  t < 2.75 ? titular('Escuela de conductores.', 'Está sobre una avenida, en San Rafael, Mendoza', E.TINTA, 1) : titular('Toda velocidad es multa.', 'Está sobre una avenida, en San Rafael, Mendoza', E.ROJO, tramo(t, 2.75, 2.9));
+  const n = Math.round(v), Y = 836, X = k => 90 + k / 60 * 900; letra(600, 330); x.textAlign = 'left'; x.textBaseline = 'alphabetic'; x.fillStyle = E.TINTA; const T = String(n); x.fillText(T, 50, 556); const w = x.measureText(T).width; letra(500, 60); x.fillStyle = GRIS; x.fillText('km/h', 50 + w + 24, 556);
+  const m = n === 0 ? '' : n <= 20 ? 'Multa por ir despacio' : n < 30 ? 'Multa por las dos cosas' : 'Multa por ir rápido', k = m && PASOS[n <= 20 ? 1 : n < 30 ? 3 : 5][0] + (n <= 20 ? .12 : .1); if (m) texto(m, 62, 650, 66, E.ROJO, tramo(t, k, k + .12));
+  x.lineCap = 'butt'; x.strokeStyle = '#c0cfd7'; x.lineWidth = 128; x.beginPath(); x.moveTo(0, Y); x.lineTo(W, Y); x.stroke(); x.strokeStyle = '#fff'; x.lineWidth = 120; x.stroke(); x.strokeStyle = '#c0cfd7'; x.lineWidth = 4; x.setLineDash([30, 26]); x.stroke(); x.setLineDash([]);
+  for (const [q, a, b] of [[20, 'Máximo 20', 'por la escuela'], [30, 'Mínimo 30', 'por la avenida']]) {
+    const izq = q === 20, tx = X(q) + (izq ? 3 : -3); x.strokeStyle = E.TINTA; x.lineWidth = 6; x.beginPath(); x.moveTo(X(q), Y - 78); x.lineTo(X(q), Y + 92); x.stroke();
+    x.textAlign = izq ? 'right' : 'left'; letra(600, 50); x.fillStyle = E.TINTA; x.fillText(a, tx, Y + 146); letra(500, 42); x.fillStyle = GRIS; x.fillText(b, tx, Y + 196);
+  }
+  E.coche(x, X(v), Y, 0, 150);
+}
+
+/* 3. El país: ¿y tu ciudad? */
+const PTS = PUNTOS.flatMap(m => { const o = []; let a = 0, b = 0; for (let i = 0; i < m[4].length; i += 2) o.push([(a += m[4][i]) / 400, (b += m[4][i + 1]) / 400]); return o; }).sort((a, b) => a[1] - b[1]);
+const merc = a => Math.asinh(Math.tan(a * Math.PI / 180)) * 180 / Math.PI, LAM = (la, lo) => [(lo + 73.7) / 20.2 * 1500, (merc(-21.7) - merc(la)) / (merc(-21.7) - merc(-55.2)) * 3285];
+const anillo = (p, f) => { let a = f[0], b = f[1]; p.moveTo(a / 4, b / 4); for (let i = 2; i < f.length; i += 2) p.lineTo((a += f[i]) / 4, (b += f[i + 1]) / 4); p.closePath(); }, camino = fs => { const p = new Path2D(); fs.forEach(f => anillo(p, f)); return p; };
+const malvinas = f => f[0] / 4 > 930 && f[0] / 4 < 1300 && f[1] / 4 > 2750, ARG = camino([...FRONTERAS.argentina.filter(f => !malvinas(f)), ...FRONTERAS.lejos.filter(malvinas)]), VEC = camino(FRONTERAS.vecinos);
+function final(t) {
+  const L = 584, k = .306 + .006 * sale(tramo(t, 0, 3.4)), ox = L + 18, oy = 24, n = Math.round(PTS.length * sale(tramo(t, .1, .95)));
+  x.fillStyle = '#c3e1f0'; x.fillRect(0, 0, W, H); x.save(); x.beginPath(); x.rect(L, 0, W - L, H); x.clip(); x.translate(ox, oy); x.scale(k, k); x.lineJoin = 'round';
+  x.fillStyle = '#e3ebee'; x.fill(VEC); x.strokeStyle = 'rgb(255 255 255/.75)'; x.lineWidth = 9 / k; x.stroke(ARG); x.fillStyle = '#fff'; x.fill(ARG); x.globalAlpha = .5; x.drawImage(pais, 0, 0, 1500, 3285); x.globalAlpha = 1; x.strokeStyle = E.TINTA; x.lineWidth = 2.6 / k; x.stroke(ARG); x.restore();
+  x.fillStyle = E.ROJO; x.globalAlpha = .85; for (let i = 0; i < n; i++) x.fillRect(ox + PTS[i][0] * k - 2, oy + PTS[i][1] * k - 2, 4, 4); x.globalAlpha = 1;
+  { const [a, b] = LAM(-51.75, -59.2); letra(600, 24); x.textAlign = 'center'; x.textBaseline = 'alphabetic'; x.fillStyle = E.TINTA; x.fillText('Islas Malvinas', ox + a * k, oy + b * k - 34); }
+  ZONAS.forEach((q, i) => { const u = salto(tramo(t, .35 + i * .07, .6 + i * .07)), [a, b] = LAM(...q.c); if (u) E.contramano(x, ox + a * k, oy + b * k, 19 * u); });
+  x.fillStyle = '#fff'; x.fillRect(0, 0, L, H); E.contramano(x, 74, 104, 20); letra(600, 36); x.textAlign = 'left'; x.fillStyle = E.TINTA; x.fillText('Contramano', 108, 117);
+  texto('¿Y tu ciudad?', 50, 262, 82, E.TINTA, tramo(t, .02, .18));
+  texto('8', 50, 424, 112, E.ROJO, tramo(t, .3, .45)); texto('lugares sin salida legal', 52, 480, 46, E.TINTA, tramo(t, .3, .45));
+  texto(String(n).replace(/\B(?=(\d{3})+$)/g, '.'), 50, 632, 112, E.ROJO, tramo(t, .08, .22)); texto('donde toda', 52, 688, 46, E.TINTA, tramo(t, .08, .22)); texto('velocidad es multa', 52, 742, 46, E.TINTA, tramo(t, .08, .22));
+  texto('Demostrado en Lean', 52, 872, 36, GRIS, tramo(t, .75, .9), 500);
+  const u = sale(tramo(t, .75, .9)); if (u) { x.globalAlpha = u; x.fillStyle = '#1565a5'; x.beginPath(); x.roundRect(48, 906 + (1 - u) * 26, 500, 96, 18); x.fill(); x.globalAlpha = 1; } texto('contramano-ar.vercel.app', 72, 967, 38, '#fff', tramo(t, .75, .9));
+}
+
+const ESCENAS = [[0, trampa], [4.9, velocidad], [8.8, final]], CORTE = .2;
+function cuadro(t) { // cada escena entra empujando a la anterior
+  const i = ESCENAS.findLastIndex(q => t >= q[0]), [t0, f] = ESCENAS[i], u = i ? 1 - (1 - tramo(t, t0, t0 + CORTE)) ** 3 : 1; x.setTransform(1, 0, 0, 1, 0, 0);
+  if (u < 1) { ESCENAS[i - 1][1](t - ESCENAS[i - 1][0]); const a = document.createElement('canvas'); a.width = W; a.height = H; a.getContext('2d').drawImage(c, 0, 0); f(t - t0); const b = document.createElement('canvas'); b.width = W; b.height = H; b.getContext('2d').drawImage(c, 0, 0); x.setTransform(1, 0, 0, 1, 0, 0); x.drawImage(a, -W * u, 0); x.drawImage(b, W * (1 - u), 0); } else f(t - t0);
+}
+if (!location.hash) listo.then(() => { const t0 = performance.now(); (function paso() { cuadro((performance.now() - t0) / 1000 % DURA); requestAnimationFrame(paso); })(); });
+</script>

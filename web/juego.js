@@ -222,7 +222,7 @@ addEventListener('keydown', ev => {
 /* ---------- Finales ---------- */
 const URL_PUBLICA = 'https://contramano-ar.vercel.app/'; // la que llevan los tuits
 function rutaDe() { // cada ciudad tiene su pagina, con su propia imagen para compartir
-  const h = decodeURIComponent(location.hash.slice(1)); if (h === 'multas' || h === 'papa-noel') return h; if (h.startsWith('provincia/')) return 'p/' + h.slice(10);
+  const h = decodeURIComponent(location.hash.slice(1)); if (h === 'multas' || h === 'papa-noel') return h; if (h.startsWith('provincia/')) return 'p/' + h.slice(10); if (ZONAS.some(z => z.id === h)) return 'salir/' + h;
   const id = h.startsWith('ver/') ? h.split('/')[1] : h.startsWith('ciudad/') && aqui && aqui.m ? aqui.m.id : ''; return id ? `c/${id}${h === 'ciudad/' + id ? '' : '#' + h}` : h ? '#' + h : '';
 }
 const enlace = texto => `https://x.com/intent/post?text=${encodeURIComponent(texto)}&url=${encodeURIComponent(URL_PUBLICA + rutaDe())}`, enlaceWa = texto => `https://wa.me/?text=${encodeURIComponent(`${texto} ${URL_PUBLICA + rutaDe()}`)}`;
@@ -244,9 +244,9 @@ async function revelar(completo) {
   if (quieto) e.rojo = 99; else await animar(Math.min(2200, 500 + fin * 260), q => { e.rojo = q * fin; }); if (t !== turno) return; e.rojo = 99;
   const n = e.alc.esquinas.size;
   poner(`<h2>No hay salida legal.</h2><p>${!completo ? `Hacés bien. ${faltan === 1 ? 'Te faltaba una esquina, y tampoco servía.' : `Te faltaban ${faltan} esquinas, y tampoco servían.`}` : n === 1 ? 'Solo podés llegar a una esquina, y de ahí todo es contramano.' : faltan ? 'Llegaste a la última cuadra, y de ahí ya no se puede ni volver.' : `Se puede llegar a ${n} esquinas, y ninguna tiene salida.`} No manejás mal: está demostrado con Lean, un verificador de teoremas.</p>${z.dentro > 4 ? `<p>Unas <strong>${z.dentro} construcciones</strong> quedan adentro.</p>` : ''}
-    <div class="acciones">${compartir(`Entré manejando a este lugar de ${lugar(z)} y, según el mapa, no hay forma legal de salir. Está demostrado con Lean. Probá vos:`)}<button class="linea" id="otra">Buscar mi ciudad</button></div>
+    <div class="acciones">${compartir(`Entré manejando a este lugar de ${lugar(z)} y, según el mapa, no hay forma legal de salir. Está demostrado con Lean. Probá vos:`)}<button class="linea" id="otra">Probar otro</button></div>
     ${prueba(z)}<p class="estado">${ESTADO}</p>`);
-  $('otra').onclick = () => ir(''); if (movil()) verZona(e); // ya con el alto real del cartel
+  $('otra').onclick = () => ir(ZONAS[(ZONAS.indexOf(z) + 1) % ZONAS.length].id); if (movil()) verZona(e); // ya con el alto real del cartel
 }
 async function escapar(c) {
   const e = escena, z = e.z, t = turno; limpiarFlechas(); avisar(); $('rendirse').hidden = true; e.jugando = false;
@@ -267,10 +267,10 @@ const provincia = i => PROV[i].split(',')[0], sinTilde = s => s.normalize('NFD')
 const CIUDAD = {"general-pueyrredon-buenos-aires":"Mar del Plata","confluencia-neuquen":"Centenario","capital-santiago-del-estero":"Santiago del Estero","copo-santiago-del-estero":"Monte Quemado","rosario-vera-penaloza-la-rioja":"Chepes","lago-argentino-santa-cruz":"El Calafate","guer-aike-santa-cruz":"Río Gallegos","adolfo-alsina-buenos-aires":"Carhué","patagones-buenos-aires":"Carmen de Patagones","coronel-de-marina-leonardo-rosales-buenos-aires":"Punta Alta","general-alvarado-buenos-aires":"Miramar","rio-chico-santa-cruz":"Gobernador Gregores","arauco-la-rioja":"Aimogasta","monte-buenos-aires":"San Miguel del Monte","villa-de-merlo-san-luis":"Merlo","corpen-aike-santa-cruz":"Comandante Luis Piedrabuena","lago-buenos-aires-santa-cruz":"Perito Moreno","magallanes-santa-cruz":"Puerto San Julián","general-felipe-varela-la-rioja":"Villa Unión","general-taboada-santiago-del-estero":"Añatuya","rio-hondo-santiago-del-estero":"Termas de Río Hondo"};
 const MUNIS = window.PUNTOS.map(([nom, p, id, una, ...ls]) => {
   const m = { nom, ciudad: provincia(p).startsWith('Ciudad') ? 'la Ciudad de Buenos Aires' : CIUDAD[id] || nom, prov: provincia(p), id, una, pts: {}, n: {}, caja: [1e9, 1e9, -1e9, -1e9] };
-  'vitcp'.split('').forEach((k, j) => { const l = ls[j], o = new Float64Array(l.length); let x = 0, y = 0; for (let i = 0; i < l.length; i += 2) { x += l[i]; y += l[i + 1]; o[i] = x / 400; o[i + 1] = y / 400; m.caja[0] = Math.min(m.caja[0], o[i]); m.caja[1] = Math.min(m.caja[1], o[i + 1]); m.caja[2] = Math.max(m.caja[2], o[i]); m.caja[3] = Math.max(m.caja[3], o[i + 1]); } m.pts[k] = o; m.n[k] = l.length / 2; });
-  m.zonas = ZONAS.filter(z => z.muni === nom && z.prov.split(',')[0] === m.prov); m.n.s = m.zonas.length; m.total = CLASES.reduce((s, k) => s + m.n[k], 0); return m;
+  'vi'.split('').forEach((k, j) => { const l = ls[j], o = new Float64Array(l.length); let x = 0, y = 0; for (let i = 0; i < l.length; i += 2) { x += l[i]; y += l[i + 1]; o[i] = x / 400; o[i + 1] = y / 400; m.caja[0] = Math.min(m.caja[0], o[i]); m.caja[1] = Math.min(m.caja[1], o[i + 1]); m.caja[2] = Math.max(m.caja[2], o[i]); m.caja[3] = Math.max(m.caja[3], o[i + 1]); } m.pts[k] = o; m.n[k] = l.length / 2; });
+  m.zonas = ZONAS.filter(z => z.muni === nom && z.prov.split(',')[0] === m.prov); m.n.s = m.zonas.length; m.total = m.n.v + m.n.s; return m; // la izquierda no suma: es un dato aparte
 });
-const TOTAL = Object.fromEntries(CLASES.map(k => [k, k === 's' ? ZONAS.length : MUNIS.reduce((s, m) => s + m.n[k], 0)])), SUMA = CLASES.reduce((s, k) => s + TOTAL[k], 0);
+const TOTAL = { s: ZONAS.length, v: MUNIS.reduce((s, m) => s + m.n.v, 0), i: MUNIS.reduce((s, m) => s + m.n.i, 0) };
 const detalles = new Map(), detalle = m => { if (!detalles.has(m)) detalles.set(m, fetch(`d/${m.id}.json`).then(r => r.json()).catch(e => { detalles.delete(m); throw e; })); return detalles.get(m); };
 
 /* ---------- Mapa del pais (el dibujo y el arrastre estan en atlas.js) ---------- */
@@ -288,7 +288,7 @@ const atlas = window.Atlas({
   tocarCiudad(m) { const l = lugarDe(m); if (l) elegirLugar(l); },
   tocarPunto(m, k, i) { abrir(m, k, i); },
   decir: k => CLASE[k].t,
-  contar(n) { const t = MUNIS.filter(m => m.prov === n).reduce((s, m) => s + m.total, 0); return n === 'Islas Malvinas' ? 'Son argentinas' : `${mil(t)} lugares`; },
+  contar(n) { const t = MUNIS.filter(m => m.prov === n).reduce((s, m) => s + m.n.v, 0); return n === 'Islas Malvinas' ? 'Son argentinas' : cuantos(t, 'v'); },
   pasar() {}
 });
 $('pais').atlas = atlas; $('mas').onclick = () => atlas.zoom(1.8); $('menos').onclick = () => atlas.zoom(1 / 1.8);
@@ -300,13 +300,17 @@ const LUGARES = []; { // provincias primero; sin repetidos
   LOC.forEach(l => { const s = suma[l[1]]; s[0] += l[3]; s[1] += l[4]; s[2]++; });
   PROV.forEach((p, i) => { if (!p.startsWith('Ciudad')) LUGARES.push({ nom: provincia(i), prov: provincia(i), pos: [suma[i][0] / suma[i][2], suma[i][1] / suma[i][2]], entera: true, id: 'provincia/' + slug(provincia(i)) }); });
   for (const l of LOC) { const id = 'ciudad/' + slug(`${l[0]} ${provincia(l[1])}`), k = id + l[2]; if (vistos.has(k)) continue; vistos.add(k); const caba = l[2] === '*', m = caba ? porId.get('Ciudad de Buenos Aires/Buenos Aires') : porId.get(`${provincia(l[1])}/${l[2] || l[0]}`); usados.add(m); LUGARES.push({ nom: l[0], prov: provincia(l[1]), muni: l[2] || l[0], pos: [l[3], l[4]], id, menor: !!l[2] && !caba && l[2] !== l[0], m }); }
-  for (const m of MUNIS) if (!usados.has(m)) LUGARES.push({ nom: m.nom, prov: m.prov, muni: m.nom, id: 'ciudad/' + m.id, m });
+  for (const m of MUNIS) if (!usados.has(m) && m.total + m.n.i) LUGARES.push({ nom: m.nom, prov: m.prov, muni: m.nom, id: 'ciudad/' + m.id, m });
   const BARRIOS = 'caba|capital federal|buenos aires|agronomia|almagro|balvanera|once|barracas|belgrano|boedo|caballito|chacarita|coghlan|colegiales|constitucion|flores|floresta|la boca|la paternal|liniers|mataderos|monte castro|monserrat|nueva pompeya|nunez|palermo|parque avellaneda|parque chacabuco|parque chas|parque patricios|puerto madero|recoleta|retiro|saavedra|san cristobal|san nicolas|san telmo|velez sarsfield|versalles|villa crespo|villa del parque|villa devoto|villa lugano|villa luro|villa ortuzar|villa pueyrredon|villa real|villa riachuelo|villa santa rita|villa soldati|villa urquiza'.split('|');
   LUGARES.push({ nom: 'Islas Malvinas', prov: 'Tierra del Fuego', pos: [-51.75, -59.2], islas: true, id: 'islas-malvinas' });
   for (const l of LUGARES) l.claves = l.islas ? ['islas malvinas', 'malvinas', 'puerto argentino'] : l.muni === '*' ? [sinTilde(l.nom), ...BARRIOS] : [sinTilde(l.nom)];
 }
 let clase = null, aqui = null; // la señal que filtra el mapa y el lugar elegido
-const filas = (n, caba) => `<ul class="clases">${CLASES.filter(k => n[k]).map(k => `<li><button data-k="${k}" aria-pressed="${clase === k}">${H.senal(k)}<b>${CLASE[k].t}</b><small>${k === 'v' && caba ? 'Pasos a nivel en avenidas' : CLASE[k].d}</small><span>${mil(n[k])}</span></button><div class="abre" id="abre-${k}" hidden></div></li>`).join('')}</ul>`;
+const filas = (n, caba) => `<ul class="clases">${['v', 'i'].filter(k => n[k]).map(k => `<li><button data-k="${k}" aria-pressed="${clase === k}">${H.senal(k)}<b>${CLASE[k].t}</b><small>${k === 'v' && caba ? 'Pasos a nivel en avenidas' : CLASE[k].d}</small><span>${mil(n[k])}</span></button><div class="abre" id="abre-${k}" hidden></div></li>`).join('')}</ul>`;
+const APODO = { 'San Ramón de la Nueva Orán': 'Orán', 'Villa de Merlo': 'Merlo' }, apodo = z => APODO[z.muni] || z.muni;
+const trampa = z => `<button class="foto" data-z="${z.id}"><img src="salir/${z.id}-mapa.jpg" width="648" height="360" alt="Plano de la trampa de ${esc(lugar(z))}, pintada de rojo"><span><b>${esc(apodo(z))}<small>${esc(z.prov)}</small></b><i>Probá salir</i></span></button>`;
+const fichitas = zs => `<ul class="fichitas">${zs.map(z => `<li><button data-z="${z.id}">${esc(apodo(z))}<small>${esc(z.nombres[0].replace(/ y .*/, ''))}</small></button></li>`).join('')}</ul>`;
+const enchufarTrampas = () => $('resultado').querySelectorAll('[data-z]').forEach(b => b.onclick = () => entrarA(ZONAS.find(z => z.id === b.dataset.z)));
 const NOTA = '<p class="estado">Sale de cruzar la ley con OpenStreetMap y el padrón oficial de escuelas. No lo confirmamos en la calle: puede haber más, y puede haber alguno con un cartel que el mapa no conoce. Contamos como avenida a la que se llama así, porque la ley nacional nunca dice qué es una avenida.</p>';
 
 function filtrarClase(k) { // en el mapa y en la lista; tocar la misma la apaga
@@ -316,51 +320,50 @@ function filtrarClase(k) { // en el mapa y en la lista; tocar la misma la apaga
 function enchufar(lugar) {
   $('resultado').querySelectorAll('[data-k]').forEach(b => b.onclick = () => { filtrarClase(b.dataset.k); if (clase) abrirLista(lugar, clase); });
 }
-const PUESTO = [...MUNIS].sort((a, b) => b.total - a.total);
+const PUESTO = MUNIS.filter(m => m.n.v).sort((a, b) => b.n.v - a.n.v);
 async function porCalle(l) { // busca una calle entre todos los hallazgos de la ciudad
   const q = sinTilde($('micalle').value.trim()), caja = $('encalle'); if (q.length < 3) { caja.innerHTML = ''; return; } let d; try { d = await detalle(l.m); } catch { caja.innerHTML = '<p>No pudimos traer los datos. Probá de nuevo.</p>'; return; }
-  if (!$('micalle') || sinTilde($('micalle').value.trim()) !== q) return; const r = []; for (const k of 'vicpt') d[k].forEach((x, i) => { if (x.some(s => typeof s === 'string' && (' ' + sinTilde(s)).includes(' ' + q))) r.push([k, x, i]); });
+  if (!$('micalle') || sinTilde($('micalle').value.trim()) !== q) return; const r = []; for (const k of 'vi') d[k].forEach((x, i) => { if (x.some(s => typeof s === 'string' && (' ' + sinTilde(s)).includes(' ' + q))) r.push([k, x, i]); });
   caja.innerHTML = r.length ? `<p><strong>${r.length === 1 ? 'Un lugar' : mil(r.length) + ' lugares'}</strong> por ahí.</p><ul class="joyas">${r.slice(0, 8).map(([k, x], j) => `<li><button data-r="${j}">${H.senal(k)}<b>${esc(nombreDe(k, x))}</b><small>${CLASE[k].t}</small></button></li>`).join('')}</ul>` : '<p>Zafa, por ahora.</p>';
   caja.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { const [k, , i] = r[b.dataset.r]; abrir(l.m, k, i); });
 }
-const nombreDe = (k, d) => k === 'v' ? d[2] ? `Paso a nivel${d[1] ? ' de ' + d[1] : ''}` : d[0] : k === 'c' ? `${d[0]}, ${d[1]} metros` : k === 'p' ? d[0] : d.join(' y ') || 'Esquina sin nombre';
-const abajoDe = (k, d) => k === 'v' ? d[2] ? '' : d[1] : k === 'p' ? d[1] : '';
+const nombreDe = (k, d) => k === 'v' ? d[2] ? `Paso a nivel${d[1] ? ' de ' + d[1] : ''}` : d[0] : d.join(' y ') || 'Esquina sin nombre';
+const abajoDe = (k, d) => k === 'v' && !d[2] ? d[1] : '';
 async function abrirLista(l, k, tope = 6) {
   const caja = $('abre-' + k); if (!caja) return;
-  if (k === 's') { const zs = l && l.m ? l.m.zonas : l && l.entera ? ZONAS.filter(z => z.prov.split(',')[0] === l.prov) : ZONAS; caja.innerHTML = `<ul>${zs.map(z => `<li><button data-z="${z.id}">${esc(z.muni)}, ${esc(z.nombres[0])}<small>${esc(z.prov)}</small></button></li>`).join('')}</ul>`; caja.querySelectorAll('[data-z]').forEach(b => b.onclick = () => entrarA(ZONAS.find(z => z.id === b.dataset.z))); return; }
   if (!l || !l.m) { // en el pais o en una provincia: las ciudades con mas
     const ms = MUNIS.filter(m => m.n[k] && (!l || m.prov === l.prov)).sort((a, b) => b.n[k] - a.n[k]).slice(0, tope); caja.innerHTML = `<ul>${ms.map(m => `<li><button data-m="${m.id}">${esc(titulo(m))}<small>${l ? '' : esc(m.prov)}</small><span>${mil(m.n[k])}</span></button></li>`).join('')}</ul>`;
     caja.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { const m = MUNIS.find(q => q.id === b.dataset.m), q = lugarDe(m); elegirLugar(q, k); }); return;
   }
   caja.innerHTML = '<p>Cargando…</p>'; let d; try { d = await detalle(l.m); } catch { caja.innerHTML = '<p>No pudimos traer la lista. Probá de nuevo.</p>'; return; } if (aqui !== l) return;
-  caja.innerHTML = `<ul>${d[k].slice(0, tope).map((x, i) => `<li><button data-i="${i}">${esc(nombreDe(k, x))}${abajoDe(k, x) ? `<small>${esc(abajoDe(k, x))}</small>` : ''}</button></li>`).join('')}</ul>${d[k].length > tope ? `<button class="mas linea">Ver ${tope < 40 ? 'más' : 'todas'}</button>` : ''}`;
+  caja.innerHTML = `<ul>${d[k].slice(0, tope).map((x, i) => `<li><button data-i="${i}">${esc(nombreDe(k, x))}${abajoDe(k, x) ? `<small>${esc(abajoDe(k, x))}</small>` : ''}</button></li>`).join('')}</ul>${d[k].length > tope ? `<button class="mas linea">Ver ${tope < 40 ? 'más' : 'todos'}</button>` : ''}`;
   caja.querySelectorAll('[data-i]').forEach(b => b.onclick = () => abrir(l.m, k, +b.dataset.i)); const mas = caja.querySelector('.mas'); if (mas) mas.onclick = () => abrirLista(l, k, tope < 40 ? 40 : 1e4);
 }
 
 /* ---------- Portada ---------- */
 const JOYAS = window.JOYAS;
-const navidad = () => { const h = new Date(), m = h.getMonth(), d = h.getDate(); return (m === 11 && d >= 8) || (m === 0 && d <= 6); };
 function mostrar(html) { $('resultado').innerHTML = html; atlas.marcarPunto(null); }
 function sinFiltro(quieta) {
   aqui = null; clase = null; atlas.clase(null); atlas.marcar(); atlas.provincia(null);
-  mostrar(`${navigator.geolocation ? '<button class="aqui" id="aqui">Usar mi ubicación</button>' : ''}<p>Pasamos el mapa de todo el país por la ley de tránsito y encontramos <strong>${mil(SUMA)} lugares</strong> donde hacer lo normal es multa.</p>
-    ${navidad() ? '<button class="promo noel" id="noel"><b>Papá Noel debe 1.050 litros de nafta en multas</b><small>Ver la boleta</small></button>' : ''}<button class="promo" id="multas"><b>¿Y vos cuánto debés?</b><small>18 boludeces que son multa</small></button>
-    <h3>En todo el país</h3>${filas(TOTAL)}
-    <h3>El podio</h3><ol class="podio">${PUESTO.slice(0, 5).map(m => `<li><button data-m="${m.id}">${esc(titulo(m))}<span>${mil(m.total)}</span></button></li>`).join('')}</ol>
-    <h3>Para no creerlo</h3><ul class="joyas">${JOYAS.map((j, i) => `<li><button data-j="${i}">${H.senal(j.k)}<b>${esc(j.t)}</b><small>${esc(j.d)}</small></button></li>`).join('')}</ul>${NOTA}`);
-  if ($('aqui')) $('aqui').onclick = cercaMio; enchufar(null); $('multas').onclick = () => ir('multas'); if ($('noel')) $('noel').onclick = () => ir('papa-noel');
+  mostrar(`${navigator.geolocation ? '<button class="aqui" id="aqui">Usar mi ubicación</button>' : ''}
+    <section class="estrella"><h2>${H.senal('s')}Entrás y no podés salir</h2><p>Hay <strong>${TOTAL.s} lugares</strong> en la Argentina donde podés entrar manejando pero, según el mapa, no hay forma legal de salir. Elegí uno y probá.</p>${trampa(ZONAS[0])}${fichitas(ZONAS.slice(1))}</section>
+    <section class="estrella"><h2>${H.senal('v')}Toda velocidad es multa</h2><p>Escuela sobre una avenida: el máximo es <strong>20</strong> y el mínimo es <strong>30</strong>. Pasa en <strong>${mil(TOTAL.v)} lugares</strong> del país. Movelo y fijate.</p>${H.pedal()}
+    <h3>Dónde hay más</h3><ol class="podio">${PUESTO.slice(0, 5).map(m => `<li><button data-m="${m.id}">${esc(titulo(m))}<span>${mil(m.n.v)}</span></button></li>`).join('')}</ol>
+    <h3>Para no creerlo</h3><ul class="joyas">${JOYAS.map((j, i) => `<li><button data-j="${i}">${H.senal(j.k)}<b>${esc(j.t)}</b><small>${esc(j.d)}</small></button></li>`).join('')}</ul></section>
+    <h3>También</h3>${filas({ i: TOTAL.i })}<button class="promo" id="multas"><b>¿Y vos cuánto debés?</b><small>18 boludeces que son multa</small></button>${NOTA}`);
+  H.pisar(s => $('resultado').querySelector(s)); enchufarTrampas(); if ($('aqui')) $('aqui').onclick = cercaMio; enchufar(null); $('multas').onclick = () => ir('multas');
   $('resultado').querySelectorAll('.podio [data-m]').forEach(b => b.onclick = () => { const m = MUNIS.find(q => q.id === b.dataset.m); elegirLugar(lugarDe(m)); });
-  $('resultado').querySelectorAll('[data-j]').forEach(b => b.onclick = () => { const j = JOYAS[b.dataset.j]; if (j.p) { elegirLugar(LUGARES.find(l => l.id === j.p)); return $('entoda').scrollIntoView({ block: 'center' }); } if (j.z) return entrarA(ZONAS.find(z => z.id === j.z)); abrir(MUNIS.find(m => m.id === j.m), j.k, j.i); }); atlas.pais(quieta ? 0 : undefined);
+  $('resultado').querySelectorAll('[data-j]').forEach(b => b.onclick = () => { const j = JOYAS[b.dataset.j]; if (j.p) { elegirLugar(LUGARES.find(l => l.id === j.p)); return $('entoda').scrollIntoView({ block: 'center' }); } abrir(MUNIS.find(m => m.id === j.m), j.k, j.i); }); atlas.pais(quieta ? 0 : undefined);
 }
 function cercaMio() { // la ubicacion no sale del navegador
   const b = $('aqui'); b.disabled = true; b.textContent = 'Buscando…'; navigator.geolocation.getCurrentPosition(g => {
-    const [x, y] = atlas.aLamina(g.coords.latitude, g.coords.longitude); let m = null, d = 40; for (const q of MUNIS) for (const k of 'vitcp') { const p = q.pts[k]; for (let i = 0; i < p.length; i += 2) { const h = Math.hypot(p[i] - x, p[i + 1] - y); if (h < d) { d = h; m = q; } } }
+    const [x, y] = atlas.aLamina(g.coords.latitude, g.coords.longitude); let m = null, d = 40; for (const q of MUNIS) for (const k of 'vi') { const p = q.pts[k]; for (let i = 0; i < p.length; i += 2) { const h = Math.hypot(p[i] - x, p[i + 1] - y); if (h < d) { d = h; m = q; } } }
     if (!m) { b.disabled = false; b.textContent = 'No encontramos nada cerca tuyo. Buscá por nombre.'; return; } elegirLugar(lugarDe(m)); atlas.marcar('Vos', g.coords.latitude, g.coords.longitude); if (d < 4) atlas.volar(x, y, 330, 1500);
   }, () => { b.disabled = false; b.textContent = 'No pudimos ver tu ubicación. Buscá por nombre.'; }, { timeout: 9000, maximumAge: 6e5 });
 }
 let pausa = 0;
 function encuadreDe(l) { // el grupo de puntos de la ciudad, sin los que quedan en otros pueblos del municipio
-  const [px, py] = l.pos ? atlas.aLamina(...l.pos) : [NaN, NaN]; let P = []; for (const k of 'vitcp') { const p = l.m.pts[k]; for (let i = 0; i < p.length; i += 2) if (!l.menor || Math.hypot(p[i] - px, p[i + 1] - py) < 3) P.push([p[i], p[i + 1]]); }
+  const [px, py] = l.pos ? atlas.aLamina(...l.pos) : [NaN, NaN]; let P = []; for (const k of 'vi') { const p = l.m.pts[k]; for (let i = 0; i < p.length; i += 2) if (!l.menor || Math.hypot(p[i] - px, p[i + 1] - py) < 3) P.push([p[i], p[i + 1]]); }
   const celdas = new Map(), T = 1.6; for (const p of P) { const c = Math.floor(p[0] / T) + ',' + Math.floor(p[1] / T); celdas.has(c) ? celdas.get(c).push(p) : celdas.set(c, [p]); }
   let mejor = [], tope = 0; const vistas = new Set(); for (const c of celdas.keys()) { if (vistas.has(c)) continue; vistas.add(c); const cola = [c], g = []; while (cola.length) { const q = cola.pop(), [a, b] = q.split(',').map(Number); g.push(...celdas.get(q)); for (let i = -1; i < 2; i++) for (let j = -1; j < 2; j++) { const s = `${a + i},${b + j}`; if (celdas.has(s) && !vistas.has(s)) { vistas.add(s); cola.push(s); } } } const d = l.pos ? Math.min(...g.map(p => Math.hypot(p[0] - px, p[1] - py))) : 0, vale = g.length > 2 && d < 5 ? 1e6 + g.length : g.length; if (vale > tope) { tope = vale; mejor = g; } }
   P = mejor; const xs = P.map(p => p[0]).sort((a, b) => a - b), ys = P.map(p => p[1]).sort((a, b) => a - b);
@@ -370,21 +373,22 @@ function elegirLugar(l, k) {
   clearTimeout(pausa); history.replaceState(null, '', '#' + l.id); aqui = l; clase = null; atlas.clase(null); if (!$('ciudad')) armarBuscador();
   $('ciudad').value = l.entera ? `Provincia de ${l.nom}` : l.nom; $('ciudad').blur(); $('borrar').hidden = false; $('sugeridas').hidden = true; $('cartel').classList.remove('escribiendo'); $('cartel').scrollTop = 0;
   if (l.islas) { mostrar('<h2>Las Malvinas son argentinas.</h2><p>Todavía no revisamos sus calles.</p>'); atlas.marcar(); return atlas.provincia('Islas Malvinas', true); }
-  const ms = l.entera ? MUNIS.filter(m => m.prov === l.prov) : l.m ? [l.m] : [], n = Object.fromEntries(CLASES.map(k => [k, ms.reduce((s, m) => s + m.n[k], 0)])), una = ms.reduce((s, m) => s + m.una, 0), total = CLASES.reduce((s, k) => s + n[k], 0), caba = l.muni === '*', nom = l.entera ? `la provincia de ${l.nom}` : caba ? 'la Ciudad de Buenos Aires' : l.nom, may = nom[0].toUpperCase() + nom.slice(1);
+  const ms = l.entera ? MUNIS.filter(m => m.prov === l.prov) : l.m ? [l.m] : [], n = Object.fromEntries(CLASES.map(k => [k, ms.reduce((s, m) => s + m.n[k], 0)])), una = ms.reduce((s, m) => s + m.una, 0), total = n.s + n.v + n.i, caba = l.muni === '*', nom = l.entera ? `la provincia de ${l.nom}` : caba ? 'la Ciudad de Buenos Aires' : l.nom, may = nom[0].toUpperCase() + nom.slice(1);
   if (!total) {
     const cerca = MUNIS.filter(m => m.n.v).map(m => { const [x, y] = atlas.aLamina(...l.pos), p = m.pts.v; return [Math.hypot(p[0] - x, p[1] - y), m]; }).sort((a, b) => a[0] - b[0]).slice(0, 3).map(q => q[1]);
-    mostrar(`<h2>${esc(may)} zafa, por ahora.</h2><p>${una ? `Eso sí: tiene ${mil(una)} ${una === 1 ? 'escuela' : 'escuelas'} donde la única velocidad legal es 20 kilómetros por hora clavados.` : 'Con los datos que hay en el mapa no encontramos nada raro.'}</p><div class="acciones"><button id="multas">Ver cuánto debés vos</button></div><h3>Cerca tuyo</h3><ul class="joyas">${cerca.map(m => `<li><button data-m="${m.id}">${H.senal('v')}<b>${esc(titulo(m))}</b><small>${mil(m.total)} lugares</small></button></li>`).join('')}</ul>${NOTA}`);
+    mostrar(`<h2>${esc(may)} zafa, por ahora.</h2><p>${una ? `Eso sí: tiene ${mil(una)} ${una === 1 ? 'escuela' : 'escuelas'} donde la única velocidad legal es 20 kilómetros por hora clavados.` : 'Con los datos que hay en el mapa no encontramos nada raro.'}</p><div class="acciones"><button id="multas">Ver cuánto debés vos</button></div><h3>Cerca tuyo</h3><ul class="joyas">${cerca.map(m => `<li><button data-m="${m.id}">${H.senal('v')}<b>${esc(titulo(m))}</b><small>${cuantos(m.n.v, 'v')}</small></button></li>`).join('')}</ul>${NOTA}`);
     $('multas').onclick = () => ir('multas'); $('resultado').querySelectorAll('[data-m]').forEach(b => b.onclick = () => elegirLugar(lugarDe(MUNIS.find(m => m.id === b.dataset.m))));
     atlas.provincia(null); atlas.marcar(l.nom, ...l.pos); const [x, y] = atlas.aLamina(...l.pos); return atlas.volar(x, y, 60);
   }
-  const enPais = l.m ? PUESTO.indexOf(l.m) + 1 : 0, vecinos = l.m ? PUESTO.filter(m => m.prov === l.prov) : [], enProv = vecinos.indexOf(l.m) + 1, puesto = !l.m ? '' : enPais <= 50 ? `Puesto ${enPais} del país.` : vecinos.length > 3 ? `Puesto ${enProv} de ${vecinos.length} en ${esc(l.prov)}.` : '';
-  const p = CLASES.find(k => n[k]), dato = n.v ? `${mil(n.v)} ${n.v === 1 ? 'lugar' : 'lugares'} donde cualquier velocidad es multa` : cuantos(n[p], p);
-  mostrar(`<h2>${esc(may)} tiene ${mil(total)} ${total === 1 ? 'lugar' : 'lugares'} para multarte.</h2>${puesto || l.menor ? `<p>${l.menor ? `Contamos todo ${esc(l.muni)}. ` : ''}${puesto}</p>` : ''}${filas(n, caba)}${l.m && total > 9 ? '<div class="busca calle"><input id="micalle" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Buscá tu calle o tu escuela" aria-label="Tu calle o tu escuela"></div><div id="encalle" role="status"></div>' : ''}${una ? caba ? `<p>Además, frente a sus ${mil(una)} escuelas hay una sola velocidad legal: 20 clavados en las calles y 30 clavados en las avenidas.</p>` : `<p>Además, tiene ${mil(una)} ${una === 1 ? 'escuela' : 'escuelas'} donde la única velocidad legal es 20 clavados: ni uno más, ni uno menos.</p>` : ''}
+  const zs = l.m ? l.m.zonas : ZONAS.filter(z => z.prov.split(',')[0] === l.prov), p = CLASES.find(k => n[k]), dato = n[p] === 1 ? 'un ' + CLASE[p].uno : cuantos(n[p], p);
+  const enPais = l.m ? PUESTO.indexOf(l.m) + 1 : 0, vecinos = l.m ? PUESTO.filter(m => m.prov === l.prov) : [], enProv = vecinos.indexOf(l.m) + 1, puesto = p !== 'v' || !l.m ? '' : enPais <= 50 ? `Puesto ${enPais} del país.` : vecinos.length > 3 ? `Puesto ${enProv} de ${vecinos.length} en ${esc(l.prov)}.` : '';
+  mostrar(`<h2>${esc(may)} tiene ${dato}.</h2>${puesto || l.menor ? `<p>${l.menor ? `Contamos todo ${esc(l.muni)}. ` : ''}${puesto}</p>` : ''}${zs.length ? trampa(zs[0]) + (zs.length > 1 ? fichitas(zs.slice(1)) : '') : ''}${filas(n, caba)}${l.m && n.v + n.i > 9 ? '<div class="busca calle"><input id="micalle" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Buscá tu calle o tu escuela" aria-label="Tu calle o tu escuela"></div><div id="encalle" role="status"></div>' : ''}${una ? caba ? `<p>Además, frente a sus ${mil(una)} escuelas hay una sola velocidad legal: 20 clavados en las calles y 30 clavados en las avenidas.</p>` : `<p>Además, tiene ${mil(una)} ${una === 1 ? 'escuela' : 'escuelas'} donde la única velocidad legal es 20 clavados: ni uno más, ni uno menos.</p>` : ''}
     ${l.prov === 'Mendoza' ? `<h3 id="entoda">Y esto pasa en toda Mendoza</h3><p>Para cruzar una avenida en una esquina sin semáforo, el máximo es <strong>20</strong> y el mínimo es <strong>30</strong>. No hay velocidad legal. La ley nacional ahí permite 30: la provincia lo bajó a 20 y se olvidó del mínimo.</p>${H.prueba('esq')}` : ''}
-    <div class="acciones">${compartir(`${may} tiene ${dato}${n.t > 1 ? ` y ${mil(n.t)} esquinas donde cuatro autos se traban para siempre` : ''}. Está demostrado con Lean. ¿Y tu ciudad?`)}<button class="linea" id="multas">¿Cuánto debés vos?</button></div>${NOTA}`);
-  enchufar(l); if ($('micalle')) $('micalle').oninput = () => porCalle(l); $('multas').onclick = () => ir('multas'); if (k && n[k]) { filtrarClase(k); abrirLista(l, k); }
+    <div class="acciones">${compartir(`${may} tiene ${dato}${p === 'i' ? '' : ', según el mapa'}. Está demostrado con Lean. ¿Y tu ciudad?`)}</div>
+    ${zs.length ? '' : `<h3>De acá se puede salir</h3><p>Según el mapa, ninguna calle te deja encerrado. En Orán, Salta, sí.</p>${trampa(ZONAS[0])}`}${NOTA}`);
+  enchufar(l); enchufarTrampas(); if ($('micalle')) $('micalle').oninput = () => porCalle(l); const abre = k && n[k] ? k : l.m && n.v ? 'v' : ''; if (abre) { filtrarClase(abre); abrirLista(l, abre, 4); }
   if (l.entera) { atlas.marcar(); return atlas.provincia(l.prov, true); }
-  atlas.provincia(null); atlas.marcar(); atlas.caja(encuadreDe(l), 420, 1500, 20);
+  atlas.provincia(null); atlas.marcar(); const c = l.m ? encuadreDe(l) : null; for (const z of zs) { const [x, y] = atlas.aLamina(...z.c); c[0] = Math.min(c[0], x - .4); c[1] = Math.min(c[1], y - .4); c[2] = Math.max(c[2], x + .4); c[3] = Math.max(c[3], y + .4); } atlas.caja(c, 420, 1500, 20);
 }
 function armarBuscador() {
   poner(`<h1>¿Qué tiene de ilegal tu ciudad?</h1><div class="busca"><input id="ciudad" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="search" placeholder="Buscá tu ciudad" aria-label="Tu ciudad o provincia" role="combobox" aria-expanded="false" aria-controls="sugeridas"><button id="borrar" aria-label="Borrar la búsqueda" hidden><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><ul id="sugeridas" role="listbox" hidden></ul></div><div id="resultado"></div>`, 'mapa');
@@ -410,22 +414,21 @@ async function ficha(m, k, i) {
   const t = ++turno, p = m.pts[k], x = p[i * 2], y = p[i * 2 + 1], l = lugarDe(m); aqui = l; clase = null; atlas.clase(null); atlas.marcar(); atlas.provincia(null);
   poner(`<button class="volver" id="volver">${esc(titulo(m))}</button><p>Cargando…</p>`, 'mapa ficha'); $('volver').onclick = () => ir(l.id); let d;
   try { d = (await detalle(m))[k][i]; } catch { if (t === turno) $('cartel').lastElementChild.textContent = 'No pudimos traer los datos. Revisá la conexión y probá de nuevo.'; return; } if (t !== turno) return;
-  const f = H.FICHA[k](d, m), j = H.J(m.prov); let linea = null;
-  if (k === 'c') { const g = d[2]; let a = g[0], b = g[1]; linea = [a / 400, b / 400]; for (let q = 2; q < g.length; q += 2) linea.push((a += g[q]) / 400, (b += g[q + 1]) / 400); }
+  const f = H.FICHA[k](d, m), j = H.J(m.prov);
   poner(`<button class="volver" id="volver">${esc(titulo(m))}</button><div class="titulo">${H.senal(k)}<h2>${f.h}</h2></div><p>${f.p}</p>${f.juego}
     ${j === 'nacion' ? `<p class="multa">${H.litros(...f.multa)[0].toUpperCase() + H.litros(...f.multa).slice(1)}, según el decreto nacional.</p>` : ''}
     <div class="acciones">${compartir(f.tuit)}<button class="linea" id="otro">Ver otro</button></div>
     <p class="estado">${H.LEY[k][j]}. ${f.nota}</p>${H.prueba(k)}`, 'mapa ficha');
   const q = s => $('cartel').querySelector(s), qq = s => $('cartel').querySelectorAll(s); f.armar(q, qq); $('volver').onclick = () => ir(l.id);
   $('otro').onclick = () => { const n = m.n[k]; if (n > 1) return abrir(m, k, (i + 1) % n); const o = MUNIS.filter(z => z !== m && z.n[k]); const z = o[Math.floor(Math.random() * o.length)]; abrir(z, k, 0); };
-  atlas.marcarPunto({ x, y, k, linea }); if (linea) { const xs = linea.filter((_, a) => a % 2 === 0), ys = linea.filter((_, a) => a % 2); atlas.caja([Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)], 900, 1400, 60); } else atlas.volar(x, y, 700, 1400);
+  atlas.marcarPunto({ x, y, k }); atlas.volar(x, y, 700, 1400);
 }
 
 /* ---------- Boludeces que son multa ---------- */
 function multas() {
   aqui = null; atlas.clase(null); atlas.marcarPunto(null); atlas.marcar(); atlas.provincia(null); const si = new Set();
-  poner(`<button class="volver" id="volver">Volver al mapa</button><h2>¿Cuánto debés?</h2><p>Las multas se miden en litros de nafta. Tocá lo que hiciste este mes.</p><ul class="boludeces">${H.MULTAS.map(([t, a, , art, d], i) => `<li><button aria-pressed="false" data-b="${i}"><b>${t}</b><span>${a} litros</span><small hidden>${d} <em>Artículo ${art}.</em></small></button></li>`).join('')}</ul><p class="estado">Multa mínima de cada una, según el decreto 779/95, que reglamenta la ley nacional 24.449. La ley cuenta en «unidades fijas»: cada una vale un litro de nafta especial. Mendoza y la Ciudad de Buenos Aires tienen su propia ley.</p><div class="debe" role="status"><div><b id="deuda">0</b><span>litros de nafta</span></div><a class="boton" id="tuit" target="_blank" rel="noopener">X</a><a class="boton wa" id="wa" target="_blank" rel="noopener">WhatsApp</a></div>`, 'mapa ficha');
-  $('volver').onclick = () => ir(''); const cuenta = () => { const s = [...si].reduce((a, i) => a + H.MULTAS[i][1], 0); $('deuda').textContent = mil(s); const x = s ? `Este mes hice ${mil(s)} litros de nafta en multas, y ni me enteré. La peor: ${H.MULTAS[[...si].sort((a, b) => H.MULTAS[b][1] - H.MULTAS[a][1])[0]][0].toLowerCase()}. ¿Vos cuánto debés?` : 'En la Argentina las multas se miden en litros de nafta. ¿Vos cuánto debés?'; $('tuit').href = enlace(x); $('wa').href = enlaceWa(x); };
+  poner(`<button class="volver" id="volver">Volver al mapa</button><h2>¿Cuánto debés?</h2><p>Las multas se miden en litros de nafta. Tocá lo que hiciste este mes.</p><ul class="boludeces">${H.MULTAS.map(([t, a, , art, d], i) => `<li><button aria-pressed="false" data-b="${i}"><b>${t}</b><span>${a} litros</span><small hidden>${d} <em>Artículo ${art}.</em></small></button></li>`).join('')}</ul><p class="estado">Multa mínima de cada una, según el decreto 779/95, que reglamenta la ley nacional 24.449. La ley cuenta en «unidades fijas»: cada una vale un litro de nafta especial. Mendoza y la Ciudad de Buenos Aires tienen su propia ley.</p><button class="linea" id="noel">Ver la boleta de Papá Noel</button><div class="debe" role="status"><div><b id="deuda">0</b><span>litros de nafta</span></div><a class="boton" id="tuit" target="_blank" rel="noopener">X</a><a class="boton wa" id="wa" target="_blank" rel="noopener">WhatsApp</a></div>`, 'mapa ficha');
+  $('volver').onclick = () => ir(''); $('noel').onclick = () => ir('papa-noel'); const cuenta = () => { const s = [...si].reduce((a, i) => a + H.MULTAS[i][1], 0); $('deuda').textContent = mil(s); const x = s ? `Este mes hice ${mil(s)} litros de nafta en multas, y ni me enteré. La peor: ${H.MULTAS[[...si].sort((a, b) => H.MULTAS[b][1] - H.MULTAS[a][1])[0]][0].toLowerCase()}. ¿Vos cuánto debés?` : 'En la Argentina las multas se miden en litros de nafta. ¿Vos cuánto debés?'; $('tuit').href = enlace(x); $('wa').href = enlaceWa(x); };
   $('cartel').querySelectorAll('[data-b]').forEach(b => b.onclick = () => { const i = +b.dataset.b, on = !si.has(i); on ? si.add(i) : si.delete(i); b.setAttribute('aria-pressed', on); b.querySelector('small').hidden = !on; cuenta(); }); cuenta(); atlas.pais();
 }
 function noel() {
@@ -437,10 +440,10 @@ function noel() {
 /* ---------- Navegación: portada, #ciudad/<lugar>, #provincia/<lugar>, #ver/<municipio>/<hallazgo>, #multas, #papa-noel o #<zona> ---------- */
 function ir(h) { location.hash.slice(1) === h ? navegar() : h ? location.hash = h : (history.pushState(null, '', location.pathname + location.search), navegar()); }
 function navegar() {
-  const h = decodeURIComponent(location.hash.slice(1)), z = ZONAS.find(q => q.id === h), mapa = !z, v = h.match(/^ver\/([a-z0-9-]+)\/([vitcp])(\d+)$/), m = v && MUNIS.find(q => q.id === v[1]);
+  const h = decodeURIComponent(location.hash.slice(1)), z = ZONAS.find(q => q.id === h), mapa = !z, v = h.match(/^ver\/([a-z0-9-]+)\/([vi])(\d+)$/), viejo = h.match(/^ver\/([a-z0-9-]+)\//), m = v && MUNIS.find(q => q.id === v[1]);
   $('pais').hidden = !mapa; $('juego').classList.toggle('apagado', mapa); $('irmapa').hidden = mapa; atlas.activar(mapa); if (!mapa) return intro(z);
   turno++; escena = null; limpiarFlechas(); avisar(); $('hud').hidden = $('rendirse').hidden = true;
-  if (m && +v[3] >= 1 && +v[3] <= m.n[v[2]]) return ficha(m, v[2], v[3] - 1); if (h === 'multas') return multas(); if (h === 'papa-noel') return noel(); inicio(LUGARES.find(l => l.id === h) || lugarDe(MUNIS.find(m => 'ciudad/' + m.id === h)));
+  if (m && +v[3] >= 1 && +v[3] <= m.n[v[2]]) return ficha(m, v[2], v[3] - 1); if (h === 'multas') return multas(); if (h === 'papa-noel') return noel(); inicio(LUGARES.find(l => l.id === h) || lugarDe(MUNIS.find(m => 'ciudad/' + m.id === h || (viejo && m.id === viejo[1]))));
 }
 $('irmapa').onclick = () => ir(''); addEventListener('hashchange', navegar); addEventListener('popstate', () => { if (!location.hash) navegar(); });
 $('logo').onclick = ev => { ev.preventDefault(); ir(''); };

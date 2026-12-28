@@ -1,0 +1,22 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Imágenes de las trampas</title>
+<style>@font-face{font-family:Figtree;src:url(/video/Figtree.ttf);font-weight:300 900}body{margin:0}</style><canvas id="c"></canvas>
+<script src="/web/reglas.js"></script><script src="/web/zonas.js"></script>
+<script>for (const z of ZONAS) document.write(`<script src="/web/casas/${z.id}.js"><\/script>`)</script>
+<script src="escena.js"></script>
+<script>
+// imagen(id, 'tarjeta') hace la de 1200x630 para compartir; imagen(id, 'portada'), la del sitio; imagen(id, 'mapa') hace la de la portada, sin texto
+const E = window.Escena, c = document.getElementById('c'), x = c.getContext('2d'), lista = document.fonts.load('600 40px Figtree');
+async function imagen(id, modo) {
+  await lista; const z = ZONAS.find(q => q.id === id), e = E.armar(z), mapa = modo === 'mapa', W = mapa ? 1296 : 1200, H = mapa ? 720 : 630, L = mapa ? 0 : 520; c.width = W; c.height = H;
+  const [a, b, d, f] = e.caja, w = W - L, m = z.z.length === 1 ? 420 : 150, k = Math.min((w - 90) / (d - a + m), (H - 90) / (f - b + m), .62), q = z.n[[...e.red.zona][0]], u = [...e.alc.esquinas.keys()].pop(), n = z.n[u], sale = e.red.carriles.find(s => s.hasta === u && e.alc.carriles.has(s.id)) || e.entrada, p = E.enPunto(sale, sale.largo - 26 * 5);
+  E.dibujar(x, W, H, e, { x: (a + d) / 2, y: (b + f) / 2, e: k, px: (L + w / 2) / W }, { rojo: 99, auto: { ...p, l: mapa ? 74 : 60 } });
+  if (!mapa) {
+    x.fillStyle = '#fff'; x.fillRect(0, 0, L, H); E.contramano(x, 72, 70, 15); x.fillStyle = E.TINTA; x.textAlign = 'left'; x.textBaseline = 'middle'; x.font = '600 26px Figtree'; x.fillText('Contramano', 98, 71);
+    const parte = (t, f, max) => { x.font = f; const r = []; let l = ''; for (const s of t.split(' ')) { if (x.measureText((l + ' ' + s).trim()).width <= max || !l) l = (l + ' ' + s).trim(); else { r.push(l); l = s; } } return [...r, l]; };
+    x.textBaseline = 'alphabetic'; let y = 212; x.fillStyle = E.ROJO; for (const t of ['Entrás.', 'No salís.']) { x.font = '600 92px Figtree'; x.fillText(t, 54, y); y += 96; }
+    const portada = modo === 'portada'; y += 6; x.fillStyle = E.TINTA; for (const t of parte(portada ? 'Hay 8 lugares sin salida legal en la Argentina.' : `${z.muni}, ${z.prov}`, '600 34px Figtree', L - 96)) { x.fillText(t, 56, y); y += 42; }
+    y += 8; x.fillStyle = '#566b78'; for (const t of parte(portada ? 'Y 2.199 donde toda velocidad es multa. Buscá tu ciudad.' : `${z.dentro > 4 ? `${z.dentro} construcciones adentro. ` : ''}Según el mapa, no hay forma legal de salir.`, '500 27px Figtree', L - 100)) { x.fillText(t, 56, y); y += 36; }
+  }
+  return c.toDataURL('image/jpeg', mapa ? .8 : .86);
+}
+</script>

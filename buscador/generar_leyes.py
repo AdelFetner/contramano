@@ -1,7 +1,7 @@
 """Escribe en Lean los hallazgos de todo el pais y el control del plano de cada trampa.
-Uso: generar_leyes.py <elegidos.pkl> <casos.json> <cerca.pkl> <trampas.json> <proyecto lean> <veredas.pkl>"""
+Uso: generar_leyes.py <elegidos.pkl> <casos.json> <cerca.pkl> <trampas.json> <proyecto lean>"""
 import sys,pickle,json,math,os,glob
-fe,fc,fr,ft,L,fp=sys.argv[1:7];W2=pickle.load(open(fp,'rb'));D=pickle.load(open(fe,'rb'));cs=json.load(open(fc,encoding='utf-8'));cer=pickle.load(open(fr,'rb'));ok=json.load(open(ft,encoding='utf-8'))['modulos']
+fe,fc,fr,ft,L=sys.argv[1:6];D=pickle.load(open(fe,'rb'));cs=json.load(open(fc,encoding='utf-8'));cer=pickle.load(open(fr,'rb'));ok=json.load(open(ft,encoding='utf-8'))['modulos']
 J={'Santa Fe':'santaFe','Buenos Aires':'buenosAires','Córdoba':'cordoba','Mendoza':'mendoza'};jur=lambda p:'caba' if 'Autónoma' in p else J.get(p,'nacion');B=lambda x:'true' if x else 'false'
 os.makedirs(L+'/Transito/Datos',exist_ok=True)
 for f in glob.glob(L+'/Transito/Datos/*.lean'):os.remove(f)
@@ -16,10 +16,7 @@ for x in D['vel']:
     else:v='avenida' if x['esav'] else 'camino';p='pasoLibre' if x['b']=='no' and x['l']=='no' else 'pasoConBarrera'
     vel.append(f"⟨{int(x['cue'])}, .{jur(x['prov'])}, .{v}, .{p}, {math.ceil(x['d']*100)}⟩")
 partes('Velocidad','Velocidad',vel,'Lugar','/-- En ninguno de estos lugares hay una velocidad legal. -/\ntheorem ninguna : ∀ l ∈ lista, Imposible l := imposible_de_chequeo (by decide +kernel)',500)
-partes('Traba','Prioridad',[f"({x['nodo']}, {x['rumbos']})" for x in D['tra']],'(Nat × Bocas)','/-- Todas estas esquinas se traban si llegan cuatro autos. -/\ntheorem todas : ∀ l ∈ lista, SeTraba l.2 := todas_se_traban (by decide +kernel)',500)
 partes('Izquierda','Izquierda',[f"({x['nodo']}, [{', '.join(f'⟨{r}, {B(l)}, {B(s)}⟩' for r,l,s in x['bocas'])}])" for x in D['izq']],'(Nat × List Boca)','/-- En todos estos semaforos hay un giro a la izquierda prohibido sin que lo diga ningun cartel. -/\ntheorem todos : ∀ l ∈ lista, IzquierdaProhibida (redDeCruce l.2) := todas_prohibidas (by decide +kernel)',600)
-partes('Cuadra','Peaton',[f"({x['ways'][0]}, {int(x['l']*5)*2})" for x in W2['pea']],'(Nat × Nat)','/-- Via de OpenStreetMap y largo en decimetros. En todas hay un punto desde donde cruzar enfrente obliga a caminar 300 metros o mas. -/\ntheorem todas : ∀ l ∈ lista, CuadraEterna 300 l.2 := eterna_de_chequeo (by decide +kernel)',500)
-partes('Parada','Peaton',[f"({int(x['cue'])}, {math.ceil(x['d']*100)})" for x in W2['par']],'(Nat × Nat)','/-- Escuela y centimetros hasta la parada. En la puerta de todas esta prohibido hasta frenar. -/\ntheorem todas : ∀ l ∈ lista, ¬ SePuedeFrenar l.2 0 := no_frenes_de_chequeo (by decide +kernel)',500)
 # el plano de cada trampa: tramos de la zona contra toda calle suelta a la vista
 os.makedirs(L+'/Transito/Planos',exist_ok=True)
 for f in glob.glob(L+'/Transito/Planos/*.lean'):os.remove(f)
@@ -70,5 +67,5 @@ ax,ay,bx,by=-75,30,-113,47;cx,cy,dx,dy=-76,88,-128,-35;den=(bx-ax)*(dy-cy)-(by-a
 f=L+'/Transito/Planos/Descartada.lean';s=open(f,encoding='utf-8').read().replace('TT',f'({t})').replace('UU',f'({u})');open(f,'w',encoding='utf-8').write(s);idx.append('Transito.Planos.Descartada')
 sobran=[f for f in glob.glob(L+'/Transito/Casos/*.lean') if os.path.basename(f)[:-5] not in ok]
 for f in sobran:os.remove(f)
-open(L+'/Transito.lean','w',encoding='utf-8').write(''.join(f'import {x}\n' for x in ['Transito.Ley','Transito.Trampa','Transito.Mapa','Transito.Velocidad','Transito.Prioridad','Transito.Izquierda','Transito.Peaton','Transito.Controles']+[f'Transito.Casos.{m}' for m in ok]+idx))
+open(L+'/Transito.lean','w',encoding='utf-8').write(''.join(f'import {x}\n' for x in ['Transito.Ley','Transito.Trampa','Transito.Mapa','Transito.Velocidad','Transito.Izquierda','Transito.Controles']+[f'Transito.Casos.{m}' for m in ok]+idx))
 print('modulos',len(idx),'casos sacados',len(sobran))

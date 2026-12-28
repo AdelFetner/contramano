@@ -81,7 +81,7 @@ window.Atlas = function ({ marco, lienzo, capa, globo, zonas, ciudades, municipi
   }
 
   /* ---- hallazgos: de lejos son puntos rojos y de cerca, senales ---- */
-  const DIB = Object.fromEntries(Object.entries(senales).map(([k, i]) => { i.onload = pedir; return [k, i]; })), ORDEN = ['t', 'i', 'p', 'c', 'v']; let vistos = [];
+  const DIB = Object.fromEntries(Object.entries(senales).map(([k, i]) => { i.onload = pedir; return [k, i]; })), ORDEN = ['i', 'v'], sale = k => clase === 'i' || clase === 'v' ? clase === k : k === 'v'; let vistos = [];
   function hallazgos() {
     c.setTransform(dpr, 0, 0, dpr, 0, 0); const x0 = v.x - v.cx / v.e, y0 = v.y - v.cy / v.e, x1 = x0 + ancho / v.e, y1 = y0 + alto / v.e, e = v.e, ox = v.cx - v.x * e, oy = v.cy - v.y * e;
     vistos = []; let n = 0; const lejos = e < 60, lado = Math.max(1.5, Math.min(5, 1.5 + Math.log2(Math.max(1, e / .5)) * .5)); c.fillStyle = ROJO;
@@ -89,7 +89,7 @@ window.Atlas = function ({ marco, lienzo, capa, globo, zonas, ciudades, municipi
     for (const m of municipios) {
       if (m.caja[0] > x1 || m.caja[2] < x0 || m.caja[1] > y1 || m.caja[3] < y0) continue;
       for (const k of ORDEN) {
-        if (clase && clase !== k) continue; const p = m.pts[k];
+        if (!sale(k)) continue; const p = m.pts[k];
         if (lejos) { if (e > 9.5) { c.beginPath(); for (let i = 0; i < p.length; i += 2) { const x = ox + p[i] * e, y = oy + p[i + 1] * e; if (x < -9 || y < -9 || x > ancho + 9 || y > alto + 9) continue; c.moveTo(x + lado / 2, y); c.arc(x, y, lado / 2, 0, 7); } c.fill(); } else for (let i = 0; i < p.length; i += 2) c.fillRect(ox + p[i] * e - lado / 2, oy + p[i + 1] * e - lado / 2, lado, lado); continue; }
         for (let i = 0; i < p.length; i += 2) { const x = ox + p[i] * e, y = oy + p[i + 1] * e; if (x > -16 && y > -16 && x < ancho + 16 && y < alto + 16) { vistos.push([x, y, k, m, i / 2]); n++; } }
       }
@@ -117,7 +117,7 @@ window.Atlas = function ({ marco, lienzo, capa, globo, zonas, ciudades, municipi
   function puntoEn(mx, my) { let m = null, d = 20; for (const q of vistos) { const r = Math.hypot(q[0] - mx, q[1] - my); if (r <= d) { d = r; m = q; } } return m; }
   function ciudadEn(mx, my) { // el municipio del punto rojo mas cercano
     const x = v.x + (mx - v.cx) / v.e, y = v.y + (my - v.cy) / v.e, r = 16 / v.e; let b = null, d = r;
-    for (const m of municipios) { if (m.caja[0] > x + r || m.caja[2] < x - r || m.caja[1] > y + r || m.caja[3] < y - r) continue; for (const k of ORDEN) { if (clase && clase !== k) continue; const p = m.pts[k]; for (let i = 0; i < p.length; i += 2) { const h = Math.hypot(p[i] - x, p[i + 1] - y); if (h < d) { d = h; b = m; } } } } return b;
+    for (const m of municipios) { if (m.caja[0] > x + r || m.caja[2] < x - r || m.caja[1] > y + r || m.caja[3] < y - r) continue; for (const k of ORDEN) { if (!sale(k)) continue; const p = m.pts[k]; for (let i = 0; i < p.length; i += 2) { const h = Math.hypot(p[i] - x, p[i + 1] - y); if (h < d) { d = h; b = m; } } } } return b;
   }
 
   /* ---- nombres: se ponen por importancia y el que no entra no se dibuja ---- */
@@ -160,7 +160,7 @@ window.Atlas = function ({ marco, lienzo, capa, globo, zonas, ciudades, municipi
   const nodos = new Map();
   function agrupar() {
     const q = Math.round(Math.log2(v.e) * 4), k = q + '|' + version; if (k === clave) return; clave = k; const e = 2 ** (q / 4), R = 34 / e;
-    grupos = trineo ? [] : zonas.filter(z => (!clase || clase === 's') && (!filtro || filtro.has(z))).map(z => { const [x, y] = pos.get(z); return { x, y, zs: [z] }; });
+    grupos = trineo ? [] : zonas.filter(z => !filtro || filtro.has(z)).map(z => { const [x, y] = pos.get(z); return { x, y, zs: [z] }; });
     for (let hubo = true; hubo;) { hubo = false; for (let i = 0; i < grupos.length; i++) for (let j = i + 1; j < grupos.length; j++) { const a = grupos[i], b = grupos[j]; if (Math.hypot(a.x - b.x, a.y - b.y) > R) continue; const n = a.zs.length, m = b.zs.length; a.x = (a.x * n + b.x * m) / (n + m); a.y = (a.y * n + b.y * m) / (n + m); a.zs.push(...b.zs); grupos.splice(j--, 1); hubo = true; } }
     const usados = new Set();
     for (const g of grupos) {
